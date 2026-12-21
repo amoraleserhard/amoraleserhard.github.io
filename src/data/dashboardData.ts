@@ -1,5 +1,5 @@
 export type Lang = 'es' | 'en';
-export type ViewId = 'home' | 'factory' | 'floor3d' | 'agenda';
+export type ViewId = 'home' | 'factory' | 'floor3d' | 'agenda' | 'todos';
 
 export interface LocalizedText {
   es: string;
@@ -101,6 +101,10 @@ export const UI_COPY = {
     es: 'Mi agenda · Caty Erhard',
     en: 'My Calendar · Caty Erhard',
   },
+  docTitleTodos: {
+    es: 'Mis pendientes · Caty Erhard',
+    en: 'My To-Do List · Caty Erhard',
+  },
   navHome: {
     es: 'Inicio',
     en: 'Home',
@@ -108,6 +112,10 @@ export const UI_COPY = {
   navAgenda: {
     es: 'Agenda',
     en: 'Calendar',
+  },
+  navTodos: {
+    es: 'Pendientes',
+    en: 'To-Do',
   },
   navFactory: {
     es: 'Fábrica de contenido',
@@ -140,6 +148,10 @@ export const UI_COPY = {
   heroAgendaCta: {
     es: 'Abrir mi agenda',
     en: 'Open my Calendar',
+  },
+  heroTodosCta: {
+    es: 'Ver mis pendientes',
+    en: 'Open my To-Do List',
   },
   areasHeading: {
     es: 'En qué te ayuda tu asistente',

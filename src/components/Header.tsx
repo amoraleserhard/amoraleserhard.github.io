@@ -1,4 +1,10 @@
-import { ArrowUpRight, Calendar, Clapperboard, LayoutGrid } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Calendar,
+  Clapperboard,
+  LayoutGrid,
+  ListChecks,
+} from 'lucide-react';
 import { type Lang, MAP_3D_URL, UI_COPY, type ViewId } from '../data/dashboardData';
 
 interface HeaderProps {
@@ -56,6 +62,21 @@ export function Header({ lang, onChangeLang, view, onNavigate }: HeaderProps) {
           >
             <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{UI_COPY.navAgenda[lang]}</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="nav-todos-btn"
+            onClick={() => onNavigate('todos')}
+            aria-current={view === 'todos' ? 'page' : undefined}
+            className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold sm:flex-initial sm:px-4 ${
+              view === 'todos'
+                ? 'bg-[#F7F3EC] text-[#1F2A44]'
+                : 'text-[#F7F3EC] hover:bg-white/10'
+            }`}
+          >
+            <ListChecks className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{UI_COPY.navTodos[lang]}</span>
           </button>
 
           <button

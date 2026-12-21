@@ -4,6 +4,7 @@ import {
   Calendar,
   Clapperboard,
   Globe,
+  ListChecks,
   MapPin,
   Mic,
   Search,
@@ -110,6 +111,17 @@ export function HomeView({ lang, onNavigate }: HomeViewProps) {
               >
                 <Calendar className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>{UI_COPY.heroAgendaCta[lang]}</span>
+                <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('todos')}
+                data-testid="hero-todos-cta"
+                className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-base font-semibold text-[#F7F3EC] hover:bg-white/18"
+              >
+                <ListChecks className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>{UI_COPY.heroTodosCta[lang]}</span>
                 <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
               </button>
             </div>

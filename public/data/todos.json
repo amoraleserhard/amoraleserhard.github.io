@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "readOnly": true,
+  "updatedAt": "2026-12-21",
+  "sections": [
+    {
+      "id": "contenido",
+      "owner": "caty",
+      "title": {
+        "es": "Contenido y videos",
+        "en": "Content & Videos"
+      },
+      "subtitle": {
+        "es": "Tu serie de YouTube y tu plan real de 10 videos.",
+        "en": "Your YouTube series and real 10-video plan."
+      },
+      "items": [
+        {
+          "id": "todo-guion-01-listo",
+          "status": "listo",
+          "videoId": "video-01",
+          "title": {
+            "es": "Guion 01 listo para revisión (Costo de vida San Pedro 2027)",
+            "en": "Script 01 ready for review (San Pedro 2027 Cost of Living)"
+          },
+          "detail": {
+            "es": "Ya puedes abrirlo y leerlo estilo Word o descargarlo en .docx; las cifras locales finales quedan marcadas «por verificar» contigo.",
+            "en": "Available to read in Word style or download as .docx; final local figures remain marked \"to verify\" with you."
+          },
+          "prompt": {
+            "es": "Ya leí el Guion 01 (Costo de vida San Pedro 2027); quiero darte mis comentarios para ajustarlo.",
+            "en": "I read Script 01 (San Pedro 2027 Cost of Living); I want to share my feedback to adjust it."
+          }
+        },
+        {
+          "id": "todo-grabar-guion-01",
+          "status": "por_hacer",
+          "videoId": "video-01",
+          "title": {
+            "es": "Grabar Guion 01 (Costo de vida San Pedro 2027)",
+            "en": "Film Script 01 (San Pedro 2027 Cost of Living)"
+          },
+          "detail": {
+            "es": "En cuanto confirmes los puntos finales del guion, puedes grabarlo bloque por bloque en el horario que elijas en Mi agenda.",
+            "en": "Once you confirm the final script details, you can film it block by block at the time you pick in My Calendar."
+          },
+          "prompt": {
+            "es": "Ya estoy lista para grabar el Guion 01; apúntame la sesión en Mi agenda y recuérdame cómo grabarlo bloque por bloque.",
+            "en": "I am ready to film Script 01; schedule the session in My Calendar and remind me how to film it block by block."
+          }
+        },
+        {
+          "id": "todo-plan-10-videos",
+          "status": "en_progreso",
+          "title": {
+            "es": "Revisar los demás videos del plan de 10",
+            "en": "Review the remaining videos in the 10-video plan"
+          },
+          "detail": {
+            "es": "Guiones 02–08 y 10 están en borrador y el 09 (Colegios privados San Pedro) en esqueleto sin colegios inventados; avanzamos uno a la vez y lo pendiente sigue «por verificar».",
+            "en": "Scripts 02–08 and 10 are in draft and 09 (Private Schools in San Pedro) is an outline with zero invented schools; we go one at a time and unconfirmed items stay \"to verify\"."
+          },
+          "prompt": {
+            "es": "¿Cuál video del plan de 10 seguimos revisando hoy? Vamos uno a la vez.",
+            "en": "Which video from the 10-video plan should we review next today? One at a time."
+          }
+        }
+      ]
+    },
+    {
+      "id": "redes",
+      "owner": "caty",
+      "title": {
+        "es": "Redes y marketing",
+        "en": "Social & Marketing"
+      },
+      "subtitle": {
+        "es": "Referentes, Shorts puente y publicaciones en tu voz.",
+        "en": "Reference creators, bridge Shorts, and posts in your voice."
+      },
+      "items": [
+        {
+          "id": "todo-referentes-redes",
+          "status": "en_progreso",
+          "title": {
+            "es": "Estudio de referentes de YouTube y redes",
+            "en": "Study of YouTube & social reference creators"
+          },
+          "detail": {
+            "es": "Analizamos estructura y ganchos de referentes inmobiliarios para adaptarlos a tu voz sin copiar material de otros canales.",
+            "en": "We study structure and hooks from real-estate creators to adapt to your voice without copying anyone else's footage."
+          },
+          "prompt": {
+            "es": "Te mando un nuevo canal o video de referencia para que estudies su estructura y me digas qué ideas sirven para el mío.",
+            "en": "Sending you a new reference channel or video to study its structure and suggest what fits my channel."
+          }
+        },
+        {
+          "id": "todo-shorts-video-01",
+          "status": "por_hacer",
+          "title": {
+            "es": "Elegir los primeros Shorts puente del Video 01",
+            "en": "Pick the first bridge Shorts from Video 01"
+          },
+          "detail": {
+            "es": "Una vez grabado el Video 01, seleccionamos 2 o 3 momentos clave para publicar en formato vertical con subtítulos grandes.",
+            "en": "Once Video 01 is filmed, we select 2 or 3 key moments to publish vertically with large readable captions."
+          },
+          "prompt": {
+            "es": "Propónme 2 ideas cortas de Reels o Shorts sacadas del Guion 01 con texto grande y claro.",
+            "en": "Propose 2 short Reel or Short ideas pulled from Script 01 with large, clear text."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sitio-web",
+      "owner": "caty",
+      "title": {
+        "es": "Mi sitio web",
+        "en": "My Website"
+      },
+      "subtitle": {
+        "es": "Textos, propiedades, precios y vista cómoda en celular.",
+        "en": "Copy, properties, prices, and comfortable mobile viewing."
+      },
+      "items": [
+        {
+          "id": "todo-revisar-sitio",
+          "status": "por_hacer",
+          "title": {
+            "es": "Revisar textos, enlaces y fotos actuales en catyerhard.com",
+            "en": "Review current copy, links, and photos on catyerhard.com"
+          },
+          "detail": {
+            "es": "Confirmar qué propiedades, fotos o precios quieres actualizar (ningún precio se cambia sin tus datos verificados · por verificar).",
+            "en": "Confirm which properties, photos, or prices you want updated (no price changes without your verified details · to verify)."
+          },
+          "prompt": {
+            "es": "Revisa mi sitio web en celular y dime si hay algún enlace roto o algo que convenga actualizar.",
+            "en": "Check my website on mobile and tell me if there is any broken link or anything we should update."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mapa-3d",
+      "owner": "caty",
+      "title": {
+        "es": "Mi mapa 3D",
+        "en": "My 3D Map"
+      },
+      "subtitle": {
+        "es": "Tus 15 zonas propias de San Pedro, torres y fichas.",
+        "en": "Your 15 custom San Pedro zones, towers, and fact sheets."
+      },
+      "items": [
+        {
+          "id": "todo-mapa-15-zonas",
+          "status": "listo",
+          "title": {
+            "es": "Mapa 3D de las 15 zonas de San Pedro publicado",
+            "en": "3D Map of the 15 San Pedro zones published"
+          },
+          "detail": {
+            "es": "En línea con tu clasificación propia de 15 zonas y 38 calles, listo para mostrar a clientes o usar en tus videos.",
+            "en": "Live with your own 15-zone and 38-street classification, ready to share with clients or show in videos."
+          },
+          "prompt": {
+            "es": "Quiero hacer un ajuste pequeño en una zona, calle o torre de mi mapa 3D; te lo cuento por nota de voz.",
+            "en": "I want to make a small adjustment to a zone, street, or tower on my 3D map; sending you a voice note."
+          }
+        },
+        {
+          "id": "todo-fichas-torres",
+          "status": "en_progreso",
+          "title": {
+            "es": "Actualizar fichas imprimibles y recorridos de propiedades",
+            "en": "Update printable fact sheets and property tours"
+          },
+          "detail": {
+            "es": "Agregar o ajustar datos verificados de nuevas propiedades cuando las quieras sumar al mapa (datos por verificar contigo).",
+            "en": "Add or update verified details for new properties whenever you want them on the map (details to verify with you)."
+          },
+          "prompt": {
+            "es": "Quiero agregar o actualizar una propiedad en mi mapa 3D y sacar su ficha imprimible.",
+            "en": "I want to add or update a property on my 3D map and generate its printable fact sheet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "agenda",
+      "owner": "caty",
+      "title": {
+        "es": "Mi agenda",
+        "en": "My Calendar"
+      },
+      "subtitle": {
+        "es": "Sesiones de grabación y recordatorios en un solo lugar.",
+        "en": "Filming sessions and reminders in one place."
+      },
+      "items": [
+        {
+          "id": "todo-confirmar-horario-grabacion",
+          "status": "por_hacer",
+          "title": {
+            "es": "Confirmar día y hora para grabar el Guion 01",
+            "en": "Confirm day and time to film Script 01"
+          },
+          "detail": {
+            "es": "En Mi agenda hay un espacio sugerido marcado «por confirmar · por verificar»; dime por Telegram qué día te acomoda mejor.",
+            "en": "My Calendar has a suggested slot marked \"to confirm · to verify\"; tell me on Telegram which day works best for you."
+          },
+          "prompt": {
+            "es": "Confírmame o muéveme la sesión de grabación del Guion 01 en Mi agenda para el día que te digo ahora.",
+            "en": "Confirm or move the Script 01 filming session on My Calendar to the day I am telling you now."
+          }
+        }
+      ]
+    },
+    {
+      "id": "configuracion-pendiente",
+      "owner": "team",
+      "title": {
+        "es": "Configuración pendiente",
+        "en": "Pending Setup"
+      },
+      "subtitle": {
+        "es": "Tareas técnicas de nuestro lado — tú no tienes que hacer nada aquí, te avisamos cuando queden listas.",
+        "en": "Technical setup on our side — nothing for you to do here; we will let you know once ready."
+      },
+      "items": [
+        {
+          "id": "todo-conectar-instagram",
+          "status": "por_hacer",
+          "title": {
+            "es": "Conectar la cuenta de Instagram de Caty (acceso sin contraseña vía Meta Business Suite + token con permisos limitados) — la configura Alejandro",
+            "en": "Connect Caty's Instagram account (passwordless access via Meta Business Suite + limited-scope token) — configured by Alejandro"
+          },
+          "detail": {
+            "es": "Pendiente del lado técnico sin pedirte contraseñas; te avisaremos en cuanto quede conectada y verificada.",
+            "en": "Pending on the technical side without ever asking for your password; we will notify you once connected and verified."
+          },
+          "prompt": {
+            "es": "¿Cómo va la conexión de mi cuenta de Instagram? ¿Necesitan algo de mi parte o sigue de su lado?",
+            "en": "How is my Instagram account connection going? Do you need anything from me or is it still on your side?"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { ContentFactoryView } from './components/ContentFactoryView';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { ScriptViewerModal } from './components/ScriptViewerModal';
+import { TodosView } from './components/TodosView';
 import {
   type Lang,
   UI_COPY,
@@ -15,6 +16,9 @@ const FactoryFloor3D = lazy(() => import('./components/FactoryFloor3D'));
 
 function viewFromHash(): ViewId {
   const hash = window.location.hash.toLowerCase();
+  if (hash.includes('pendientes') || hash.includes('todos') || hash.includes('to-do')) {
+    return 'todos';
+  }
   if (hash.includes('agenda') || hash.includes('calendario') || hash.includes('calendar')) {
     return 'agenda';
   }
@@ -28,6 +32,7 @@ function viewFromHash(): ViewId {
 }
 
 function hashForView(view: ViewId): string {
+  if (view === 'todos') return '#/pendientes';
   if (view === 'agenda') return '#/agenda';
   if (view === 'floor3d') return '#/fabrica-de-contenido/piso-3d';
   if (view === 'factory') return '#/fabrica-de-contenido';
@@ -50,13 +55,15 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
     document.title =
-      view === 'agenda'
-        ? UI_COPY.docTitleAgenda[lang]
-        : view === 'floor3d'
-          ? UI_COPY.docTitleFloor3D[lang]
-          : view === 'factory'
-            ? UI_COPY.docTitleFactory[lang]
-            : UI_COPY.docTitleHome[lang];
+      view === 'todos'
+        ? UI_COPY.docTitleTodos[lang]
+        : view === 'agenda'
+          ? UI_COPY.docTitleAgenda[lang]
+          : view === 'floor3d'
+            ? UI_COPY.docTitleFloor3D[lang]
+            : view === 'factory'
+              ? UI_COPY.docTitleFactory[lang]
+              : UI_COPY.docTitleHome[lang];
   }, [lang, view]);
 
   const navigate = useCallback((nextView: ViewId) => {
@@ -82,7 +89,13 @@ export function App() {
       />
 
       <main className={`flex-1 ${activeVideo ? 'no-print' : ''}`}>
-        {view === 'agenda' ? (
+        {view === 'todos' ? (
+          <TodosView
+            lang={lang}
+            onBack={() => navigate('home')}
+            onOpenScript={setActiveScriptId}
+          />
+        ) : view === 'agenda' ? (
           <AgendaView
             lang={lang}
             onBack={() => navigate('home')}
