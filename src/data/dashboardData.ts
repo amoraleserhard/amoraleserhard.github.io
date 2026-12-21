@@ -1,5 +1,5 @@
 export type Lang = 'es' | 'en';
-export type ViewId = 'home' | 'factory';
+export type ViewId = 'home' | 'factory' | 'floor3d';
 
 export interface LocalizedText {
   es: string;
@@ -93,6 +93,10 @@ export const UI_COPY = {
     es: 'Fábrica de contenido · Caty Erhard',
     en: 'Content Factory · Caty Erhard',
   },
+  docTitleFloor3D: {
+    es: 'Piso 3D · Fábrica de contenido · Caty Erhard',
+    en: '3D Floor · Content Factory · Caty Erhard',
+  },
   navHome: {
     es: 'Inicio',
     en: 'Home',
@@ -181,6 +185,14 @@ export const UI_COPY = {
     subtitle: {
       es: 'Tu taller ordenado para llevar una idea desde una nota de voz hasta un video listo para grabar y publicar, siempre con tu voz, tu marca y datos reales.',
       en: 'Your structured workshop to take an idea from a voice note to a ready-to-film and publish video, always in your voice, your brand, and real verified facts.',
+    },
+    openFloor3DCta: {
+      es: 'Abrir piso 3D interactivo',
+      en: 'Open interactive 3D floor',
+    },
+    openFloor3DSub: {
+      es: 'Recorre en 3D tus 5 estaciones (1 Ideas · 2 Guiones · 3 Títulos y miniaturas · 4 Grabación y edición · 5 Publicado) con las tarjetas de tus 10 videos reales.',
+      en: 'Explore your 5 studio stations in 3D (1 Ideas · 2 Scripts · 3 Titles & thumbnails · 4 Filming & editing · 5 Published) with cards for all 10 real videos.',
     },
     quickPromptLabel: {
       es: 'Ejemplo rápido para empezar una idea nueva',

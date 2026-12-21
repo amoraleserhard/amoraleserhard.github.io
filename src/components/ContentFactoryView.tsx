@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
+  Box,
   CheckCircle2,
   Circle,
   Clapperboard,
@@ -28,6 +30,7 @@ import { CopyPromptButton } from './CopyPromptButton';
 interface ContentFactoryViewProps {
   lang: Lang;
   onBack: () => void;
+  onOpenFloor3D: () => void;
 }
 
 const CHECKLIST_STORAGE_KEY = 'caty-erhard-packaging-checklist-v1';
@@ -59,7 +62,11 @@ function stageBadgeStyles(stage: VideoStageId): string {
   }
 }
 
-export function ContentFactoryView({ lang, onBack }: ContentFactoryViewProps) {
+export function ContentFactoryView({
+  lang,
+  onBack,
+  onOpenFloor3D,
+}: ContentFactoryViewProps) {
   const [filter, setFilter] = useState<BoardFilter>('all');
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(readSavedChecklist);
 
@@ -125,6 +132,21 @@ export function ContentFactoryView({ lang, onBack }: ContentFactoryViewProps) {
             </h1>
             <p className="max-w-3xl text-base leading-relaxed text-[#F7F3EC]/90 sm:text-lg">
               {f.subtitle[lang]}
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={onOpenFloor3D}
+                data-testid="open-floor-3d-btn"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#F7F3EC] px-6 py-3 text-base font-bold text-[#1F2A44] shadow-md hover:bg-[#E6D9C6]"
+              >
+                <Box className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>{f.openFloor3DCta[lang]}</span>
+                <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="max-w-3xl text-sm leading-relaxed text-[#E6D9C6]">
+              {f.openFloor3DSub[lang]}
             </p>
           </div>
 

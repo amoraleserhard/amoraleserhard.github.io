@@ -1,15 +1,26 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { ContentFactoryView } from './components/ContentFactoryView';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { type Lang, UI_COPY, type ViewId } from './data/dashboardData';
 
+const FactoryFloor3D = lazy(() => import('./components/FactoryFloor3D'));
+
 function viewFromHash(): ViewId {
   const hash = window.location.hash.toLowerCase();
+  if (hash.includes('piso-3d') || hash.includes('3d-floor')) {
+    return 'floor3d';
+  }
   if (hash.includes('fabrica-de-contenido') || hash.includes('content-factory')) {
     return 'factory';
   }
   return 'home';
+}
+
+function hashForView(view: ViewId): string {
+  if (view === 'floor3d') return '#/fabrica-de-contenido/piso-3d';
+  if (view === 'factory') return '#/fabrica-de-contenido';
+  return '#/';
 }
 
 export function App() {
@@ -27,13 +38,15 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
     document.title =
-      view === 'factory'
-        ? UI_COPY.docTitleFactory[lang]
-        : UI_COPY.docTitleHome[lang];
+      view === 'floor3d'
+        ? UI_COPY.docTitleFloor3D[lang]
+        : view === 'factory'
+          ? UI_COPY.docTitleFactory[lang]
+          : UI_COPY.docTitleHome[lang];
   }, [lang, view]);
 
   const navigate = useCallback((nextView: ViewId) => {
-    const targetHash = nextView === 'factory' ? '#/fabrica-de-contenido' : '#/';
+    const targetHash = hashForView(nextView);
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
     }
@@ -51,8 +64,27 @@ export function App() {
       />
 
       <main className="flex-1">
-        {view === 'factory' ? (
-          <ContentFactoryView lang={lang} onBack={() => navigate('home')} />
+        {view === 'floor3d' ? (
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-6xl px-4 py-16 text-center text-base font-semibold text-[#5C5752]">
+                {lang === 'es'
+                  ? 'Cargando el piso 3D interactivo…'
+                  : 'Loading the interactive 3D floor…'}
+              </div>
+            }
+          >
+            <FactoryFloor3D
+              lang={lang}
+              onBackToFactory={() => navigate('factory')}
+            />
+          </Suspense>
+        ) : view === 'factory' ? (
+          <ContentFactoryView
+            lang={lang}
+            onBack={() => navigate('home')}
+            onOpenFloor3D={() => navigate('floor3d')}
+          />
         ) : (
           <HomeView lang={lang} onNavigate={navigate} />
         )}

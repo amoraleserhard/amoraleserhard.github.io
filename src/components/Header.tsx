@@ -46,9 +46,9 @@ export function Header({ lang, onChangeLang, view, onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={() => onNavigate('factory')}
-            aria-current={view === 'factory' ? 'page' : undefined}
+            aria-current={view === 'factory' || view === 'floor3d' ? 'page' : undefined}
             className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold sm:flex-initial ${
-              view === 'factory'
+              view === 'factory' || view === 'floor3d'
                 ? 'bg-[#F7F3EC] text-[#1F2A44]'
                 : 'text-[#F7F3EC] hover:bg-white/10'
             }`}

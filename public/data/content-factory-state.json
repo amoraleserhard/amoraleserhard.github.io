@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "readOnly": true,
+  "updatedAt": "2026-12-20",
+  "owner": "Caty Erhard",
+  "stations": [
+    {
+      "id": "ideas",
+      "num": 1,
+      "name": {
+        "es": "1 Ideas",
+        "en": "1 Ideas"
+      },
+      "shortName": {
+        "es": "Ideas",
+        "en": "Ideas"
+      },
+      "description": {
+        "es": "Temas nuevos, notas de voz y esqueletos esperando datos confirmados por Caty.",
+        "en": "New topics, voice notes, and outlines waiting on facts confirmed by Caty."
+      },
+      "emptyNote": {
+        "es": "Sin ideas pendientes en esta estación.",
+        "en": "No pending ideas at this station."
+      }
+    },
+    {
+      "id": "guiones",
+      "num": 2,
+      "name": {
+        "es": "2 Guiones",
+        "en": "2 Scripts"
+      },
+      "shortName": {
+        "es": "Guiones",
+        "en": "Scripts"
+      },
+      "description": {
+        "es": "Borradores escritos en tu voz con fuentes reales; todo dato no confirmado queda marcado «por verificar».",
+        "en": "Drafts written in your voice with real sources; any unconfirmed figure is labelled \"to verify\"."
+      },
+      "emptyNote": {
+        "es": "Sin guiones en borrador en este momento.",
+        "en": "No scripts currently in drafting."
+      }
+    },
+    {
+      "id": "empaque",
+      "num": 3,
+      "name": {
+        "es": "3 Títulos y miniaturas",
+        "en": "3 Titles & thumbnails"
+      },
+      "shortName": {
+        "es": "Títulos y miniaturas",
+        "en": "Titles & thumbnails"
+      },
+      "description": {
+        "es": "Propuestas de título claro, ideas de miniatura en Montserrat grande y revisión de gancho antes de grabar.",
+        "en": "Clear title options, large Montserrat thumbnail concepts, and hook review before filming."
+      },
+      "emptyNote": {
+        "es": "Ningún video en revisión de título y miniatura todavía.",
+        "en": "No video in title & thumbnail review yet."
+      }
+    },
+    {
+      "id": "produccion",
+      "num": 4,
+      "name": {
+        "es": "4 Grabación y edición",
+        "en": "4 Filming & editing"
+      },
+      "shortName": {
+        "es": "Grabación y edición",
+        "en": "Filming & editing"
+      },
+      "description": {
+        "es": "Grabación frente a cámara, mapa 3D de tus 15 zonas y edición limpia sin material de otros canales.",
+        "en": "On-camera filming, your 15-zone 3D map, and clean editing with zero third-party footage."
+      },
+      "emptyNote": {
+        "es": "Aún no hay videos en grabación ni edición — esperando tu visto bueno del primer guion.",
+        "en": "No videos in filming or editing yet — waiting for your approval on the first script."
+      }
+    },
+    {
+      "id": "publicado",
+      "num": 5,
+      "name": {
+        "es": "5 Publicado",
+        "en": "5 Published"
+      },
+      "shortName": {
+        "es": "Publicado",
+        "en": "Published"
+      },
+      "description": {
+        "es": "Videos publicados en YouTube con capítulos, enlace a tu mapa 3D y cortes cortos para Shorts y Reels.",
+        "en": "Published YouTube videos with chapters, 3D map link, and short vertical cutdowns."
+      },
+      "emptyNote": {
+        "es": "Ningún video de este plan se ha publicado aún — nada sale al aire sin tu aprobación.",
+        "en": "No video from this plan has been published yet — nothing goes live without your approval."
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "video-01",
+      "number": "01",
+      "stationId": "empaque",
+      "title": {
+        "es": "Costo de vida San Pedro 2027 / ¿San Pedro Inaccesible?",
+        "en": "San Pedro 2027 Cost of Living / Is San Pedro Out of Reach?"
+      },
+      "shortTitle": {
+        "es": "Costo de vida San Pedro 2027",
+        "en": "San Pedro Cost of Living 2027"
+      },
+      "format": {
+        "es": "Video largo 16:9 + Shorts puente",
+        "en": "Long-form 16:9 + Bridge Shorts"
+      },
+      "statusLabel": {
+        "es": "Listo para revisión de guion y empaque",
+        "en": "Ready for script & packaging review"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Fuentes públicas base reunidas · Cifras locales finales 2027: por verificar con Caty",
+        "en": "Base public sources gathered · Final 2027 local figures: to verify with Caty"
+      },
+      "nextStep": {
+        "es": "Revisar gancho, título y miniatura contigo (una pregunta corta a la vez) antes de grabar.",
+        "en": "Review hook, title, and thumbnail with you (one short question at a time) before filming."
+      },
+      "reviewPrompt": {
+        "es": "Revisemos el video 01 (Costo de vida San Pedro 2027 / San Pedro Inaccesible) una pregunta corta a la vez.",
+        "en": "Let us review video 01 (San Pedro 2027 Cost of Living) one short question at a time."
+      }
+    },
+    {
+      "id": "video-02",
+      "number": "02",
+      "stationId": "guiones",
+      "title": {
+        "es": "Desventajas Monterrey",
+        "en": "Cons of Living in Monterrey"
+      },
+      "shortTitle": {
+        "es": "Desventajas Monterrey",
+        "en": "Cons of Monterrey"
+      },
+      "format": {
+        "es": "Video largo 16:9 + Shorts puente",
+        "en": "Long-form 16:9 + Bridge Shorts"
+      },
+      "statusLabel": {
+        "es": "Borrador de guion",
+        "en": "Script draft"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Borrador en voz de Caty · Ejemplos y cifras 2027: por verificar",
+        "en": "Draft in Caty's voice · 2027 examples and figures: to verify"
+      },
+      "nextStep": {
+        "es": "Confirmar contigo los puntos marcados «por verificar» y pasar a títulos y miniaturas.",
+        "en": "Confirm the items marked \"to verify\" with you and move to titles & thumbnails."
+      },
+      "reviewPrompt": {
+        "es": "Muéstrame el borrador y los puntos por verificar del video 02 (Desventajas Monterrey).",
+        "en": "Show me the draft and items to verify for video 02 (Cons of Living in Monterrey)."
+      }
+    },
+    {
+      "id": "video-03",
+      "number": "03",
+      "stationId": "guiones",
+      "title": {
+        "es": "Ventajas Monterrey",
+        "en": "Pros of Living in Monterrey"
+      },
+      "shortTitle": {
+        "es": "Ventajas Monterrey",
+        "en": "Pros of Monterrey"
+      },
+      "format": {
+        "es": "Video largo 16:9 + Shorts puente",
+        "en": "Long-form 16:9 + Bridge Shorts"
+      },
+      "statusLabel": {
+        "es": "Borrador de guion",
+        "en": "Script draft"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Borrador independiente · Datos actualizados 2027: por verificar",
+        "en": "Standalone draft · Updated 2027 data: to verify"
+      },
+      "nextStep": {
+        "es": "Validar los datos 2027 contigo y elegir título y miniatura.",
+        "en": "Validate 2027 data with you and choose title & thumbnail."
+      },
+      "reviewPrompt": {
+        "es": "Revisemos el video 03 (Ventajas Monterrey) y sus opciones de título y miniatura.",
+        "en": "Let us review video 03 (Pros of Living in Monterrey) and its title and thumbnail options."
+      }
+    },
+    {
+      "id": "video-04",
+      "number": "04",
+      "stationId": "guiones",
+      "title": {
+        "es": "Desventajas San Pedro",
+        "en": "Cons of Living in San Pedro"
+      },
+      "shortTitle": {
+        "es": "Desventajas San Pedro",
+        "en": "Cons of San Pedro"
+      },
+      "format": {
+        "es": "Video largo 16:9 + Shorts puente",
+        "en": "Long-form 16:9 + Bridge Shorts"
+      },
+      "statusLabel": {
+        "es": "Borrador de guion",
+        "en": "Script draft"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Borrador en marca Caty Erhard · Datos 2027: por verificar",
+        "en": "Draft in Caty Erhard brand · 2027 details: to verify"
+      },
+      "nextStep": {
+        "es": "Revisar enfoque y confirmar puntos «por verificar» contigo.",
+        "en": "Review the angle and confirm items marked \"to verify\" with you."
+      },
+      "reviewPrompt": {
+        "es": "Quiero revisar el enfoque y el guion del video 04 (Desventajas San Pedro).",
+        "en": "I want to review the angle and script for video 04 (Cons of Living in San Pedro)."
+      }
+    },
+    {
+      "id": "video-05",
+      "number": "05",
+      "stationId": "guiones",
+      "title": {
+        "es": "Ventajas San Pedro",
+        "en": "Pros of Living in San Pedro"
+      },
+      "shortTitle": {
+        "es": "Ventajas San Pedro",
+        "en": "Pros of San Pedro"
+      },
+      "format": {
+        "es": "Video largo 16:9 + Shorts puente",
+        "en": "Long-form 16:9 + Bridge Shorts"
+      },
+      "statusLabel": {
+        "es": "Borrador de guion",
+        "en": "Script draft"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Borrador listo · Detalles y cifras locales: por verificar",
+        "en": "Draft ready · Local details and figures: to verify"
+      },
+      "nextStep": {
+        "es": "Confirmar detalles locales contigo antes de pasar a empaque.",
+        "en": "Confirm local details with you before moving to packaging."
+      },
+      "reviewPrompt": {
+        "es": "Revisemos el borrador del video 05 (Ventajas San Pedro) y dime qué datos quedan por verificar.",
+        "en": "Let us review the draft for video 05 (Pros of Living in San Pedro) and see what is still to verify."
+      }
+    },
+    {
+      "id": "video-06",
+      "number": "06",
+      "stationId": "guiones",
+      "title": {
+        "es": "Ubícate en Monterrey",
+        "en": "Get Oriented in Monterrey"
+      },
+      "shortTitle": {
+        "es": "Ubícate en Monterrey",
+        "en": "Get Oriented in Monterrey"
+      },
+      "format": {
+        "es": "Video largo 16:9 con mapa + Shorts puente",
+        "en": "Long-form 16:9 with map + Bridge Shorts"
+      },
+      "statusLabel": {
+        "es": "Borrador de guion (v2)",
+        "en": "Script draft (v2)"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Guion v2 con recorrido de zonas · Referencias y traslados: por verificar",
+        "en": "v2 script with area walkthrough · References and commute notes: to verify"
+      },
+      "nextStep": {
+        "es": "Validar el orden de zonas en mapa y tiempos de traslado contigo.",
+        "en": "Validate map order and commute notes with you."
+      },
+      "reviewPrompt": {
+        "es": "Revisemos el video 06 (Ubícate en Monterrey) y cómo se va a ver el mapa en pantalla.",
+        "en": "Let us review video 06 (Get Oriented in Monterrey) and how the map will appear on screen."
+      }
+    },
+    {
+      "id": "video-07",
+      "number": "07",
+      "stationId": "guiones",
+      "title": {
+        "es": "Pros y contras Monterrey",
+        "en": "Pros and Cons of Monterrey"
+      },
+      "shortTitle": {
+        "es": "Pros y contras Monterrey",
+        "en": "Pros & Cons Monterrey"
+      },
+      "format": {
+        "es": "Video largo 16:9 balanceado",
+        "en": "Balanced long-form 16:9"
+      },
+      "statusLabel": {
+        "es": "Borrador de guion",
+        "en": "Script draft"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Borrador balanceado · Datos de contexto 2027: por verificar",
+        "en": "Balanced draft · 2027 context data: to verify"
+      },
+      "nextStep": {
+        "es": "Revisar puntos principales y validar datos «por verificar» contigo.",
+        "en": "Review main points and validate \"to verify\" data with you."
+      },
+      "reviewPrompt": {
+        "es": "Muéstrame el resumen del video 07 (Pros y contras Monterrey) para revisar los puntos principales.",
+        "en": "Show me the summary of video 07 (Pros and Cons of Monterrey) to review the main points."
+      }
+    },
+    {
+      "id": "video-08",
+      "number": "08",
+      "stationId": "guiones",
+      "title": {
+        "es": "Pros y contras San Pedro",
+        "en": "Pros and Cons of San Pedro"
+      },
+      "shortTitle": {
+        "es": "Pros y contras San Pedro",
+        "en": "Pros & Cons San Pedro"
+      },
+      "format": {
+        "es": "Video largo 16:9 balanceado",
+        "en": "Balanced long-form 16:9"
+      },
+      "statusLabel": {
+        "es": "Borrador de guion",
+        "en": "Script draft"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Borrador en tono directo · Datos 2027: por verificar",
+        "en": "Candid-tone draft · 2027 details: to verify"
+      },
+      "nextStep": {
+        "es": "Confirmar datos 2027 contigo y elegir empaque de título y miniatura.",
+        "en": "Confirm 2027 details with you and choose title & thumbnail packaging."
+      },
+      "reviewPrompt": {
+        "es": "Revisemos el video 08 (Pros y contras San Pedro) y sus 3 ideas de miniatura.",
+        "en": "Let us review video 08 (Pros and Cons of San Pedro) and its 3 thumbnail ideas."
+      }
+    },
+    {
+      "id": "video-09",
+      "number": "09",
+      "stationId": "ideas",
+      "title": {
+        "es": "Colegios privados San Pedro",
+        "en": "Private Schools in San Pedro"
+      },
+      "shortTitle": {
+        "es": "Colegios privados San Pedro",
+        "en": "Private Schools San Pedro"
+      },
+      "format": {
+        "es": "Guía 16:9 con mapa de zonas",
+        "en": "16:9 guide with zone map"
+      },
+      "statusLabel": {
+        "es": "Esqueleto listo · esperando datos reales",
+        "en": "Outline ready · awaiting verified school data"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Esqueleto listo sin colegios inventados · Lista de colegios, ubicaciones y colegiaturas: por verificar con Caty",
+        "en": "Outline ready with zero invented schools · School list, locations, and tuition: to verify with Caty"
+      },
+      "nextStep": {
+        "es": "Dictar por nota de voz los colegios reales y datos confirmados para llenar cada ficha.",
+        "en": "Dictate verified schools and details by voice note to fill each entry."
+      },
+      "reviewPrompt": {
+        "es": "Estoy lista para dictarte los datos reales de colegios privados en San Pedro para llenar el Guion 09.",
+        "en": "I am ready to dictate the real private school details in San Pedro to fill in Script 09."
+      }
+    },
+    {
+      "id": "video-10",
+      "number": "10",
+      "stationId": "guiones",
+      "title": {
+        "es": "Costo de vida Monterrey 2027",
+        "en": "Monterrey 2027 Cost of Living"
+      },
+      "shortTitle": {
+        "es": "Costo de vida Monterrey 2027",
+        "en": "Monterrey Cost of Living 2027"
+      },
+      "format": {
+        "es": "Video largo 16:9 + Shorts puente",
+        "en": "Long-form 16:9 + Bridge Shorts"
+      },
+      "statusLabel": {
+        "es": "Borrador de guion",
+        "en": "Script draft"
+      },
+      "needsVerification": true,
+      "verifyNote": {
+        "es": "Borrador de guion listo · Rangos de renta, compra y gastos 2027: por verificar",
+        "en": "Script draft ready · 2027 rent, purchase, and living expense ranges: to verify"
+      },
+      "nextStep": {
+        "es": "Confirmar rangos 2027 con fuentes reales y tu validación local.",
+        "en": "Confirm 2027 ranges with real sources and your local review."
+      },
+      "reviewPrompt": {
+        "es": "Revisemos el video 10 (Costo de vida Monterrey 2027) y los rangos que están por verificar.",
+        "en": "Let us review video 10 (Monterrey 2027 Cost of Living) and the ranges marked to verify."
+      }
+    }
+  ]
+}
