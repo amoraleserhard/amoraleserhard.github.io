@@ -31,6 +31,7 @@ interface ContentFactoryViewProps {
   lang: Lang;
   onBack: () => void;
   onOpenFloor3D: () => void;
+  onOpenScript: (videoId: string) => void;
 }
 
 const CHECKLIST_STORAGE_KEY = 'caty-erhard-packaging-checklist-v1';
@@ -66,6 +67,7 @@ export function ContentFactoryView({
   lang,
   onBack,
   onOpenFloor3D,
+  onOpenScript,
 }: ContentFactoryViewProps) {
   const [filter, setFilter] = useState<BoardFilter>('all');
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(readSavedChecklist);
@@ -243,7 +245,8 @@ export function ContentFactoryView({
             <article
               key={video.id}
               data-testid={`plan-video-${video.number}`}
-              className="ce-card rounded-2xl p-5 sm:p-6"
+              onClick={() => onOpenScript(video.id)}
+              className="ce-card ce-card-interactive cursor-pointer rounded-2xl p-5 sm:p-6"
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex items-start gap-4">
@@ -268,7 +271,16 @@ export function ContentFactoryView({
                     </div>
 
                     <h3 className="text-lg font-bold text-[#1F2A44] sm:text-xl">
-                      {video.title[lang]}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenScript(video.id);
+                        }}
+                        className="text-left hover:underline"
+                      >
+                        {video.title[lang]}
+                      </button>
                     </h3>
 
                     <p className="text-sm leading-relaxed text-[#5C5752] sm:text-base">
@@ -277,7 +289,24 @@ export function ContentFactoryView({
                   </div>
                 </div>
 
-                <div className="shrink-0">
+                <div
+                  className="flex flex-wrap items-center gap-2.5 lg:shrink-0 lg:justify-end"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    data-testid={`open-script-btn-${video.number}`}
+                    onClick={() => onOpenScript(video.id)}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1F2A44] px-4 py-2 text-sm font-bold text-[#F7F3EC] hover:bg-[#161F33]"
+                  >
+                    <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      {video.stage === 'review_ready'
+                        ? f.viewScriptPrimaryBtn[lang]
+                        : f.viewScriptBtn[lang]}
+                    </span>
+                  </button>
+
                   <CopyPromptButton
                     text={video.reviewPrompt[lang]}
                     lang={lang}

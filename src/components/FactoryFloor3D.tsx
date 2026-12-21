@@ -4,6 +4,7 @@ import {
   Box,
   Compass,
   Eye,
+  FileText,
   List,
   Pause,
   Play,
@@ -24,6 +25,7 @@ import { CopyPromptButton } from './CopyPromptButton';
 interface FactoryFloor3DProps {
   lang: Lang;
   onBackToFactory: () => void;
+  onOpenScript: (videoId: string) => void;
 }
 
 const FLOOR_COPY = {
@@ -119,6 +121,10 @@ const FLOOR_COPY = {
     es: 'Copiar mensaje para revisar este video',
     en: 'Copy prompt to review this video',
   },
+  openScriptBtn: {
+    es: 'Ver guion completo (Word)',
+    en: 'Read full script (Word view)',
+  },
   closeInspector: {
     es: 'Cerrar detalle',
     en: 'Close details',
@@ -129,7 +135,11 @@ const FLOOR_COPY = {
   },
 } as const;
 
-export function FactoryFloor3D({ lang, onBackToFactory }: FactoryFloor3DProps) {
+export function FactoryFloor3D({
+  lang,
+  onBackToFactory,
+  onOpenScript,
+}: FactoryFloor3DProps) {
   const [floorState, setFloorState] = useState<ContentFactoryState | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [selection, setSelection] = useState<FloorSelection>(null);
@@ -232,6 +242,8 @@ export function FactoryFloor3D({ lang, onBackToFactory }: FactoryFloor3DProps) {
   useEffect(() => {
     if (!floorState) return;
     const onKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -539,11 +551,23 @@ export function FactoryFloor3D({ lang, onBackToFactory }: FactoryFloor3DProps) {
                       </div>
                     </div>
 
-                    <CopyPromptButton
-                      text={selectedItem.reviewPrompt[lang]}
-                      lang={lang}
-                      label={FLOOR_COPY.copyPromptBtn[lang]}
-                    />
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        data-testid="floor-inspector-open-script"
+                        onClick={() => onOpenScript(selectedItem.id)}
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1F2A44] px-4 py-2 text-sm font-bold text-[#F7F3EC] hover:bg-[#161F33]"
+                      >
+                        <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{FLOOR_COPY.openScriptBtn[lang]}</span>
+                      </button>
+
+                      <CopyPromptButton
+                        text={selectedItem.reviewPrompt[lang]}
+                        lang={lang}
+                        label={FLOOR_COPY.copyPromptBtn[lang]}
+                      />
+                    </div>
                   </div>
                 )}
 

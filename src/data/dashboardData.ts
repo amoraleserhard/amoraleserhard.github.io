@@ -212,8 +212,16 @@ export const UI_COPY = {
       en: 'Publishing Status Board · 10-Video YouTube Plan',
     },
     boardSubtitle: {
-      es: 'Los 10 videos de tu plan actual. Ninguna cifra, colegio ni precio se inventa: todo lo pendiente aparece marcado «por verificar» hasta que tú lo confirmes.',
-      en: 'All 10 videos in your current plan. No statistics, school names, or prices are ever invented: anything pending is marked "to verify" until you confirm it.',
+      es: 'Los 10 videos de tu plan actual. Haz clic en cualquier video para abrir y leer su guion completo como documento de Word (o descargarlo en .docx). Todo lo pendiente aparece marcado «por verificar».',
+      en: 'All 10 videos in your current plan. Click any video to open and read its full Word-style script (or download it as .docx). Anything pending is marked "to verify".',
+    },
+    viewScriptBtn: {
+      es: 'Ver guion',
+      en: 'Read script',
+    },
+    viewScriptPrimaryBtn: {
+      es: 'Ver guion (estilo Word)',
+      en: 'Read script (Word view)',
     },
     filterAll: { es: 'Todos (10)', en: 'All (10)' },
     filterReview: { es: 'Listo para revisión', en: 'Ready for review' },

@@ -68,3 +68,45 @@
   height: 2px;
   background: linear-gradient(90deg, var(--ce-gold), rgba(168, 139, 92, 0.15));
 }
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .script-print-root {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .script-print-shell {
+    max-height: none !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .script-print-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .script-print-paper {
+    max-width: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

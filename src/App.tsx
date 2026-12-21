@@ -2,7 +2,13 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { ContentFactoryView } from './components/ContentFactoryView';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
-import { type Lang, UI_COPY, type ViewId } from './data/dashboardData';
+import { ScriptViewerModal } from './components/ScriptViewerModal';
+import {
+  type Lang,
+  UI_COPY,
+  type ViewId,
+  YOUTUBE_PLAN,
+} from './data/dashboardData';
 
 const FactoryFloor3D = lazy(() => import('./components/FactoryFloor3D'));
 
@@ -26,6 +32,7 @@ function hashForView(view: ViewId): string {
 export function App() {
   const [lang, setLang] = useState<Lang>('es');
   const [view, setView] = useState<ViewId>(viewFromHash);
+  const [activeScriptId, setActiveScriptId] = useState<string | null>(null);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -54,6 +61,10 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const activeVideo = activeScriptId
+    ? YOUTUBE_PLAN.find((v) => v.id === activeScriptId) ?? null
+    : null;
+
   return (
     <div className="flex min-h-screen flex-col bg-[#F7F3EC] text-[#2E2A27]">
       <Header
@@ -63,7 +74,7 @@ export function App() {
         onNavigate={navigate}
       />
 
-      <main className="flex-1">
+      <main className={`flex-1 ${activeVideo ? 'no-print' : ''}`}>
         {view === 'floor3d' ? (
           <Suspense
             fallback={
@@ -77,6 +88,7 @@ export function App() {
             <FactoryFloor3D
               lang={lang}
               onBackToFactory={() => navigate('factory')}
+              onOpenScript={setActiveScriptId}
             />
           </Suspense>
         ) : view === 'factory' ? (
@@ -84,11 +96,20 @@ export function App() {
             lang={lang}
             onBack={() => navigate('home')}
             onOpenFloor3D={() => navigate('floor3d')}
+            onOpenScript={setActiveScriptId}
           />
         ) : (
           <HomeView lang={lang} onNavigate={navigate} />
         )}
       </main>
+
+      {activeVideo && (
+        <ScriptViewerModal
+          video={activeVideo}
+          lang={lang}
+          onClose={() => setActiveScriptId(null)}
+        />
+      )}
 
       <footer className="mt-16 border-t border-[#1F2A44]/12 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 py-8 sm:flex-row sm:items-center sm:px-6 lg:px-8">
