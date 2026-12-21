@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clapperboard, LayoutGrid } from 'lucide-react';
+import { ArrowUpRight, Calendar, Clapperboard, LayoutGrid } from 'lucide-react';
 import { type Lang, MAP_3D_URL, UI_COPY, type ViewId } from '../data/dashboardData';
 
 interface HeaderProps {
@@ -27,33 +27,48 @@ export function Header({ lang, onChangeLang, view, onNavigate }: HeaderProps) {
 
         <nav
           aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}
-          className="order-3 flex w-full items-center gap-2 border-t border-white/12 pt-2.5 sm:order-2 sm:w-auto sm:border-t-0 sm:pt-0"
+          className="order-3 flex w-full flex-wrap items-center gap-2 border-t border-white/12 pt-2.5 sm:order-2 sm:w-auto sm:flex-nowrap sm:border-t-0 sm:pt-0"
         >
           <button
             type="button"
             onClick={() => onNavigate('home')}
             aria-current={view === 'home' ? 'page' : undefined}
-            className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold sm:flex-initial ${
+            className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold sm:flex-initial sm:px-4 ${
               view === 'home'
                 ? 'bg-[#F7F3EC] text-[#1F2A44]'
                 : 'text-[#F7F3EC] hover:bg-white/10'
             }`}
           >
-            <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+            <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{UI_COPY.navHome[lang]}</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="nav-agenda-btn"
+            onClick={() => onNavigate('agenda')}
+            aria-current={view === 'agenda' ? 'page' : undefined}
+            className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold sm:flex-initial sm:px-4 ${
+              view === 'agenda'
+                ? 'bg-[#F7F3EC] text-[#1F2A44]'
+                : 'text-[#F7F3EC] hover:bg-white/10'
+            }`}
+          >
+            <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{UI_COPY.navAgenda[lang]}</span>
           </button>
 
           <button
             type="button"
             onClick={() => onNavigate('factory')}
             aria-current={view === 'factory' || view === 'floor3d' ? 'page' : undefined}
-            className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold sm:flex-initial ${
+            className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold sm:flex-initial sm:px-4 ${
               view === 'factory' || view === 'floor3d'
                 ? 'bg-[#F7F3EC] text-[#1F2A44]'
                 : 'text-[#F7F3EC] hover:bg-white/10'
             }`}
           >
-            <Clapperboard className="h-4 w-4" aria-hidden="true" />
+            <Clapperboard className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{UI_COPY.navFactory[lang]}</span>
           </button>
 

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { AgendaView } from './components/AgendaView';
 import { ContentFactoryView } from './components/ContentFactoryView';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
@@ -14,6 +15,9 @@ const FactoryFloor3D = lazy(() => import('./components/FactoryFloor3D'));
 
 function viewFromHash(): ViewId {
   const hash = window.location.hash.toLowerCase();
+  if (hash.includes('agenda') || hash.includes('calendario') || hash.includes('calendar')) {
+    return 'agenda';
+  }
   if (hash.includes('piso-3d') || hash.includes('3d-floor')) {
     return 'floor3d';
   }
@@ -24,6 +28,7 @@ function viewFromHash(): ViewId {
 }
 
 function hashForView(view: ViewId): string {
+  if (view === 'agenda') return '#/agenda';
   if (view === 'floor3d') return '#/fabrica-de-contenido/piso-3d';
   if (view === 'factory') return '#/fabrica-de-contenido';
   return '#/';
@@ -45,11 +50,13 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
     document.title =
-      view === 'floor3d'
-        ? UI_COPY.docTitleFloor3D[lang]
-        : view === 'factory'
-          ? UI_COPY.docTitleFactory[lang]
-          : UI_COPY.docTitleHome[lang];
+      view === 'agenda'
+        ? UI_COPY.docTitleAgenda[lang]
+        : view === 'floor3d'
+          ? UI_COPY.docTitleFloor3D[lang]
+          : view === 'factory'
+            ? UI_COPY.docTitleFactory[lang]
+            : UI_COPY.docTitleHome[lang];
   }, [lang, view]);
 
   const navigate = useCallback((nextView: ViewId) => {
@@ -75,7 +82,13 @@ export function App() {
       />
 
       <main className={`flex-1 ${activeVideo ? 'no-print' : ''}`}>
-        {view === 'floor3d' ? (
+        {view === 'agenda' ? (
+          <AgendaView
+            lang={lang}
+            onBack={() => navigate('home')}
+            onOpenScript={setActiveScriptId}
+          />
+        ) : view === 'floor3d' ? (
           <Suspense
             fallback={
               <div className="mx-auto max-w-6xl px-4 py-16 text-center text-base font-semibold text-[#5C5752]">

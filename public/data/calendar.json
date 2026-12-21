@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "readOnly": true,
+  "timezone": "America/Monterrey",
+  "updatedAt": "2026-12-21",
+  "events": [
+    {
+      "id": "evt-grabar-guion-01",
+      "date": "2026-12-22",
+      "time": "10:00",
+      "durationMinutes": 45,
+      "category": "grabacion",
+      "status": "por_confirmar",
+      "videoId": "video-01",
+      "title": {
+        "es": "Grabar Guion 01 - Costo de vida San Pedro 2027",
+        "en": "Film Script 01 - San Pedro 2027 Cost of Living"
+      },
+      "notes": {
+        "es": "Horario sugerido en la mañana (por verificar contigo por Telegram). Puedes abrir el Guion 01 aquí mismo antes de grabar.",
+        "en": "Suggested morning slot (to verify with you on Telegram). You can open Script 01 right here before filming."
+      }
+    },
+    {
+      "id": "evt-revisar-empaque-01",
+      "date": "2026-12-23",
+      "time": "11:00",
+      "durationMinutes": 20,
+      "category": "revision",
+      "status": "por_confirmar",
+      "videoId": "video-01",
+      "title": {
+        "es": "Revisar título y miniatura - Guion 01",
+        "en": "Review title & thumbnail - Script 01"
+      },
+      "notes": {
+        "es": "Elegir una de las 3 opciones de título y miniatura del Video 01 (fecha y hora por verificar contigo por Telegram).",
+        "en": "Pick one of the 3 title and thumbnail options for Video 01 (date and time to verify with you on Telegram)."
+      }
+    },
+    {
+      "id": "evt-grabar-guion-06",
+      "date": "2026-12-29",
+      "time": "10:00",
+      "durationMinutes": 45,
+      "category": "grabacion",
+      "status": "por_confirmar",
+      "videoId": "video-06",
+      "title": {
+        "es": "Grabar Guion 06 - Ubícate en Monterrey",
+        "en": "Film Script 06 - Get Oriented in Monterrey"
+      },
+      "notes": {
+        "es": "Espacio tentativo para tu segunda sesión de grabación (horario y orden de videos por verificar contigo por Telegram).",
+        "en": "Tentative slot for your second filming session (time and video order to verify with you on Telegram)."
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 export type Lang = 'es' | 'en';
-export type ViewId = 'home' | 'factory' | 'floor3d';
+export type ViewId = 'home' | 'factory' | 'floor3d' | 'agenda';
 
 export interface LocalizedText {
   es: string;
@@ -97,9 +97,17 @@ export const UI_COPY = {
     es: 'Piso 3D · Fábrica de contenido · Caty Erhard',
     en: '3D Floor · Content Factory · Caty Erhard',
   },
+  docTitleAgenda: {
+    es: 'Mi agenda · Caty Erhard',
+    en: 'My Calendar · Caty Erhard',
+  },
   navHome: {
     es: 'Inicio',
     en: 'Home',
+  },
+  navAgenda: {
+    es: 'Agenda',
+    en: 'Calendar',
   },
   navFactory: {
     es: 'Fábrica de contenido',
@@ -128,6 +136,10 @@ export const UI_COPY = {
   heroFactoryCta: {
     es: 'Ir a la fábrica de contenido',
     en: 'Open Content Factory',
+  },
+  heroAgendaCta: {
+    es: 'Abrir mi agenda',
+    en: 'Open my Calendar',
   },
   areasHeading: {
     es: 'En qué te ayuda tu asistente',
