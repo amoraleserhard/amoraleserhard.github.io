@@ -408,13 +408,13 @@ export const DASHBOARD_AREAS: DashboardArea[] = [
       en: 'Reference creators & post drafts',
     },
     description: {
-      es: 'Investigación de referentes inmobiliarios y de ciudad (Mike Sherrard, Danny Monroe, Sandy Erhard y otros) y borradores de publicaciones adaptados a tu voz.',
-      en: 'Research on real estate and city creators (Mike Sherrard, Danny Monroe, Sandy Erhard, and others) plus post drafts adapted to your own voice.',
+      es: 'Investigación de referentes inmobiliarios y de ciudad (Mike Sherrard, Vane Monroe, Sandy Erhard y otros) y borradores de publicaciones adaptados a tu voz.',
+      en: 'Research on real estate and city creators (Mike Sherrard, Vane Monroe, Sandy Erhard, and others) plus post drafts adapted to your own voice.',
     },
     prompts: [
       {
-        es: 'Analiza este enlace de Mike Sherrard o Danny Monroe y dime qué estructura usa para enganchar al inicio.',
-        en: 'Analyze this link from Mike Sherrard or Danny Monroe and tell me what structure they use to hook viewers early.',
+        es: 'Analiza este enlace de Mike Sherrard o Vane Monroe y dime qué estructura usa para enganchar al inicio.',
+        en: 'Analyze this link from Mike Sherrard or Vane Monroe and tell me what structure they use to hook viewers early.',
       },
       {
         es: 'Saca 2 ideas de Reels o Shorts de mi guion de Ventajas de vivir en San Pedro, con texto grande y claro.',
@@ -1047,7 +1047,7 @@ export const REFERENCE_CREATORS: ReferenceCreator[] = [
     },
   },
   {
-    name: { es: 'Danny Monroe', en: 'Danny Monroe' },
+    name: { es: 'Vane Monroe', en: 'Vane Monroe' },
     focus: {
       es: 'Referente inmobiliario · Por estudiar a detalle (por verificar)',
       en: 'Real estate creator · Queued for full study (to verify)',
