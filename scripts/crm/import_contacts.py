@@ -337,6 +337,9 @@ def normalize_date_str(raw: Any, allow_month_day_only: bool = False) -> Optional
     if m:
         y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
         if 1 <= mo <= 12 and 1 <= d <= 31:
+            # Apple iCloud uses year 1604 as a sentinel for birthdays without a year
+            if allow_month_day_only and y == 1604:
+                return f"--{mo:02d}-{d:02d}"
             return f"{y:04d}-{mo:02d}-{d:02d}"
     # DD/MM/YYYY or DD-MM-YYYY (Mexican default)
     m = re.fullmatch(r"(\d{1,2})[/\-](\d{1,2})[/\-](\d{4})", s)
@@ -575,16 +578,29 @@ def read_vcf_rows(path: Path) -> List[Dict[str, Any]]:
     if text is None:
         text = raw_bytes.decode("utf-8", errors="replace")
 
-    # Unfold folded vCard lines (CRLF/LF followed by single space or tab)
+    # Unfold folded vCard lines while skipping continuation lines of binary properties (PHOTO/LOGO/KEY/SOUND)
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
     unfolded: List[str] = []
+    skipping_binary = False
     for line in lines:
-        if (line.startswith(" ") or line.startswith("\t")) and unfolded:
-            unfolded[-1] += line[1:]
-        elif unfolded and unfolded[-1].endswith("=") and "QUOTED-PRINTABLE" in unfolded[-1].upper():
+        if line.startswith(" ") or line.startswith("\t"):
+            if skipping_binary:
+                continue
+            if unfolded:
+                unfolded[-1] += line[1:]
+        elif not skipping_binary and unfolded and unfolded[-1].endswith("=") and "QUOTED-PRINTABLE" in unfolded[-1].upper():
             # Soft line break in vCard 2.1 QUOTED-PRINTABLE
             unfolded[-1] = unfolded[-1][:-1] + line
         else:
+            skipping_binary = False
+            if ":" in line:
+                left_hdr = line.split(":", 1)[0]
+                hdr_parts = left_hdr.split(";")
+                pname = hdr_parts[0].strip().split(".")[-1].upper()
+                hparams = [p.strip().upper() for p in hdr_parts[1:]]
+                if pname in BINARY_VCARD_PROPS or any(p in ("ENCODING=B", "ENCODING=BASE64") for p in hparams):
+                    skipping_binary = True
+                    continue
             unfolded.append(line)
 
     cards: List[Dict[str, Any]] = []
@@ -635,26 +651,25 @@ def read_vcf_rows(path: Path) -> List[Dict[str, Any]]:
         if not val_clean:
             continue
 
-        # Record lossless raw property (omit large binary blobs like PHOTO/LOGO/KEY/SOUND)
-        raw_key = left.strip()
+        # Skip binary blobs completely (do not store photo/logo/key/sound data)
         is_binary_prop = (
             prop_name in BINARY_VCARD_PROPS
             or any(p in ("ENCODING=B", "ENCODING=BASE64") for p in params)
             or val_clean.lower().startswith("data:image/")
         )
-        raw_store_val = (
-            f"[omitted binary {prop_name}, {len(val_clean)} chars]"
-            if is_binary_prop
-            else val_clean
-        )
+        if is_binary_prop:
+            continue
+
+        # Record lossless raw property
+        raw_key = left.strip()
         if raw_key in current["_vcard_props"]:
             prev = current["_vcard_props"][raw_key]
             if isinstance(prev, list):
-                prev.append(raw_store_val)
+                prev.append(val_clean)
             else:
-                current["_vcard_props"][raw_key] = [prev, raw_store_val]
+                current["_vcard_props"][raw_key] = [prev, val_clean]
         else:
-            current["_vcard_props"][raw_key] = raw_store_val
+            current["_vcard_props"][raw_key] = val_clean
 
         if prop_name == "FN":
             current["full_name"] = val_clean
@@ -907,7 +922,11 @@ def map_tabular_row(raw_row: Dict[str, str], source_name: str, now_iso: str, is_
 def map_vcard_row(card: Dict[str, Any], source_name: str, now_iso: str, is_synthetic: int) -> Optional[Dict[str, Any]]:
     first_name = card.get("first_name")
     last_name = card.get("last_name")
-    full_name = card.get("full_name") or " ".join(x for x in (first_name, last_name) if x).strip()
+    full_name = (
+        card.get("full_name")
+        or " ".join(x for x in (first_name, last_name) if x).strip()
+        or card.get("org")
+    )
     if full_name and not first_name and not last_name:
         tokens = full_name.split()
         if len(tokens) >= 2:

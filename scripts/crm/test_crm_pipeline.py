@@ -262,7 +262,7 @@ def main() -> int:
         assert andres["marketing_consent"] == "revoked"
         assert andres["do_not_contact"] == 1
         assert len(andres["raw_json"]) < 1500, f"M4 failed: PHOTO blob bloated raw_json ({len(andres['raw_json'])} bytes)"
-        assert "omitted binary PHOTO" in andres["raw_json"]
+        assert "PHOTO" not in andres["raw_json"] and "AAAA" not in andres["raw_json"]
 
         # Insert one synthetic property linked to Maria (with is_synthetic = 1!)
         conn.execute(
