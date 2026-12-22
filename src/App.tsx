@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AgendaView } from './components/AgendaView';
 import { ContentFactoryView } from './components/ContentFactoryView';
+import { CrmView } from './components/CrmView';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { ScriptViewerModal } from './components/ScriptViewerModal';
@@ -16,6 +17,9 @@ const FactoryFloor3D = lazy(() => import('./components/FactoryFloor3D'));
 
 function viewFromHash(): ViewId {
   const hash = window.location.hash.toLowerCase();
+  if (hash.includes('crm') || hash.includes('contactos') || hash.includes('propiedades')) {
+    return 'crm';
+  }
   if (hash.includes('pendientes') || hash.includes('todos') || hash.includes('to-do')) {
     return 'todos';
   }
@@ -32,6 +36,7 @@ function viewFromHash(): ViewId {
 }
 
 function hashForView(view: ViewId): string {
+  if (view === 'crm') return '#/crm';
   if (view === 'todos') return '#/pendientes';
   if (view === 'agenda') return '#/agenda';
   if (view === 'floor3d') return '#/fabrica-de-contenido/piso-3d';
@@ -55,8 +60,10 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
     document.title =
-      view === 'todos'
-        ? UI_COPY.docTitleTodos[lang]
+      view === 'crm'
+        ? UI_COPY.docTitleCrm[lang]
+        : view === 'todos'
+          ? UI_COPY.docTitleTodos[lang]
         : view === 'agenda'
           ? UI_COPY.docTitleAgenda[lang]
           : view === 'floor3d'
@@ -89,7 +96,9 @@ export function App() {
       />
 
       <main className={`flex-1 ${activeVideo ? 'no-print' : ''}`}>
-        {view === 'todos' ? (
+        {view === 'crm' ? (
+          <CrmView lang={lang} onBack={() => navigate('home')} />
+        ) : view === 'todos' ? (
           <TodosView
             lang={lang}
             onBack={() => navigate('home')}

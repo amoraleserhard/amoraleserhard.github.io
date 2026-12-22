@@ -1,0 +1,122 @@
+[
+  {
+    "zone": 1,
+    "labelEs": "Zona 1 · Valle Oriente",
+    "labelEn": "Zone 1 · Valle Oriente",
+    "shortEs": "Valle Oriente",
+    "shortEn": "Valle Oriente",
+    "keywords": ["valle oriente", "arboleda", "san agustin oriente", "batallon de san patricio", "diego rivera", "colorines"]
+  },
+  {
+    "zone": 2,
+    "labelEs": "Zona 2 · Campestre",
+    "labelEn": "Zone 2 · Campestre",
+    "shortEs": "Campestre",
+    "shortEn": "Campestre",
+    "keywords": ["valle del campestre", "campestre", "antiguo camino a san agustin", "antiguo camino san agustin"]
+  },
+  {
+    "zone": 3,
+    "labelEs": "Zona 3",
+    "labelEn": "Zone 3",
+    "shortEs": "Zona 3",
+    "shortEn": "Zone 3",
+    "keywords": []
+  },
+  {
+    "zone": 4,
+    "labelEs": "Zona 4",
+    "labelEn": "Zone 4",
+    "shortEs": "Zona 4",
+    "shortEn": "Zone 4",
+    "keywords": []
+  },
+  {
+    "zone": 5,
+    "labelEs": "Zona 5",
+    "labelEn": "Zone 5",
+    "shortEs": "Zona 5",
+    "shortEn": "Zone 5",
+    "keywords": []
+  },
+  {
+    "zone": 6,
+    "labelEs": "Zona 6 · Sta. Engracia / Centrito / Fuentes del Valle",
+    "labelEn": "Zone 6 · Sta. Engracia / Centrito / Fuentes del Valle",
+    "shortEs": "Sta. Engracia / Fuentes del Valle",
+    "shortEn": "Sta. Engracia / Fuentes del Valle",
+    "keywords": ["santa engracia", "sta engracia", "sta. engracia", "centrito", "centrito valle", "fuentes del valle"]
+  },
+  {
+    "zone": 7,
+    "labelEs": "Zona 7",
+    "labelEn": "Zone 7",
+    "shortEs": "Zona 7",
+    "shortEn": "Zone 7",
+    "keywords": []
+  },
+  {
+    "zone": 8,
+    "labelEs": "Zona 8",
+    "labelEn": "Zone 8",
+    "shortEs": "Zona 8",
+    "shortEn": "Zone 8",
+    "keywords": []
+  },
+  {
+    "zone": 9,
+    "labelEs": "Zona 9 · Del Rosario",
+    "labelEn": "Zone 9 · Del Rosario",
+    "shortEs": "Del Rosario",
+    "shortEn": "Del Rosario",
+    "keywords": ["del rosario", "av del rosario", "avenida del rosario"]
+  },
+  {
+    "zone": 10,
+    "labelEs": "Zona 10 · Mirasierra / Palo Blanco",
+    "labelEn": "Zone 10 · Mirasierra / Palo Blanco",
+    "shortEs": "Mirasierra / Palo Blanco",
+    "shortEn": "Mirasierra / Palo Blanco",
+    "keywords": ["mirasierra", "palo blanco", "conquistadores"]
+  },
+  {
+    "zone": 11,
+    "labelEs": "Zona 11 · La Cima",
+    "labelEn": "Zone 11 · La Cima",
+    "shortEs": "La Cima",
+    "shortEn": "La Cima",
+    "keywords": ["la cima"]
+  },
+  {
+    "zone": 12,
+    "labelEs": "Zona 12 · Santa Bárbara",
+    "labelEn": "Zone 12 · Santa Bárbara",
+    "shortEs": "Santa Bárbara",
+    "shortEn": "Santa Bárbara",
+    "keywords": ["santa barbara", "sta barbara", "sta. barbara"]
+  },
+  {
+    "zone": 13,
+    "labelEs": "Zona 13",
+    "labelEn": "Zone 13",
+    "shortEs": "Zona 13",
+    "shortEn": "Zona 13",
+    "keywords": []
+  },
+  {
+    "zone": 14,
+    "labelEs": "Zona 14",
+    "labelEn": "Zone 14",
+    "shortEs": "Zona 14",
+    "shortEn": "Zona 14",
+    "keywords": []
+  },
+  {
+    "zone": 15,
+    "labelEs": "Zona 15",
+    "labelEn": "Zone 15",
+    "shortEs": "Zona 15",
+    "shortEn": "Zona 15",
+    "keywords": []
+  }
+]
