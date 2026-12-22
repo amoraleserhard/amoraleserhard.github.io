@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AdsView } from './components/AdsView';
 import { AgendaView } from './components/AgendaView';
 import { ContentFactoryView } from './components/ContentFactoryView';
+import { CrmView } from './components/CrmView';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { ScriptViewerModal } from './components/ScriptViewerModal';
@@ -17,6 +18,9 @@ const FactoryFloor3D = lazy(() => import('./components/FactoryFloor3D'));
 
 function viewFromHash(): ViewId {
   const hash = window.location.hash.toLowerCase();
+  if (hash.includes('crm') || hash.includes('contactos') || hash.includes('propiedades')) {
+    return 'crm';
+  }
   if (hash.includes('anuncios') || hash === '#/ads' || hash.startsWith('#/ads/')) {
     return 'ads';
   }
@@ -36,6 +40,7 @@ function viewFromHash(): ViewId {
 }
 
 function hashForView(view: ViewId): string {
+  if (view === 'crm') return '#/crm';
   if (view === 'ads') return '#/anuncios';
   if (view === 'todos') return '#/pendientes';
   if (view === 'agenda') return '#/agenda';
@@ -60,9 +65,11 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
     document.title =
-      view === 'ads'
-        ? UI_COPY.docTitleAds[lang]
-        : view === 'todos'
+      view === 'crm'
+        ? UI_COPY.docTitleCrm[lang]
+        : view === 'ads'
+          ? UI_COPY.docTitleAds[lang]
+          : view === 'todos'
           ? UI_COPY.docTitleTodos[lang]
         : view === 'agenda'
           ? UI_COPY.docTitleAgenda[lang]
@@ -96,7 +103,9 @@ export function App() {
       />
 
       <main className={`flex-1 ${activeVideo ? 'no-print' : ''}`}>
-        {view === 'ads' ? (
+        {view === 'crm' ? (
+          <CrmView lang={lang} onBack={() => navigate('home')} />
+        ) : view === 'ads' ? (
           <AdsView lang={lang} onBack={() => navigate('home')} />
         ) : view === 'todos' ? (
           <TodosView

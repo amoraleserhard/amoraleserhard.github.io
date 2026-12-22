@@ -1,5 +1,5 @@
 export type Lang = 'es' | 'en';
-export type ViewId = 'home' | 'factory' | 'floor3d' | 'agenda' | 'todos' | 'ads';
+export type ViewId = 'home' | 'factory' | 'floor3d' | 'agenda' | 'todos' | 'crm' | 'ads';
 
 export interface LocalizedText {
   es: string;
@@ -105,6 +105,10 @@ export const UI_COPY = {
     es: 'Mis pendientes · Caty Erhard',
     en: 'My To-Do List · Caty Erhard',
   },
+  docTitleCrm: {
+    es: 'Mi CRM · Caty Erhard',
+    en: 'My CRM · Caty Erhard',
+  },
   docTitleAds: {
     es: 'Anuncios · Caty Erhard',
     en: 'Paid Ads · Caty Erhard',
@@ -112,6 +116,10 @@ export const UI_COPY = {
   navHome: {
     es: 'Inicio',
     en: 'Home',
+  },
+  navCrm: {
+    es: 'CRM',
+    en: 'CRM',
   },
   navAgenda: {
     es: 'Agenda',
@@ -161,6 +169,10 @@ export const UI_COPY = {
     es: 'Ver mis pendientes',
     en: 'Open my To-Do List',
   },
+  heroCrmCta: {
+    es: 'Abrir mi CRM privado',
+    en: 'Open my Private CRM',
+  },
   areasHeading: {
     es: 'En qué te ayuda tu asistente',
     en: 'What your assistant helps you with',
@@ -198,8 +210,8 @@ export const UI_COPY = {
     en: 'Caty Erhard · Certified Real Estate Advisor · San Pedro Garza García',
   },
   footerNote: {
-    es: 'Panel personal estático · Sin contraseñas ni datos privados · Todo dato pendiente se marca «por verificar».',
-    en: 'Static personal dashboard · No login or private data · Any unconfirmed figure is marked "to verify".',
+    es: 'Panel personal estático · Tu CRM está cifrado localmente con tu clave personal · Todo dato pendiente se marca «por verificar».',
+    en: 'Static personal dashboard · Your CRM is encrypted locally with your personal passphrase · Any unconfirmed figure is marked "to verify".',
   },
   factory: {
     backToHome: {

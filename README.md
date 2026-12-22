@@ -5,6 +5,7 @@ Panel personal estático (ES / EN) publicado en `https://amoraleserhard.github.i
 ## Contenido
 
 - **Inicio**: acceso directo al [Mapa 3D de San Pedro](https://amoraleserhard.github.io/caty-erhard-map/) y tarjetas con ejemplos listos para copiar o enviar por nota de voz (Mi sitio web, Mi mapa 3D, Fábrica de contenido, Redes sociales, Investigación y datos, Mi asistente).
+- **CRM privado** (`#/crm`): bóveda cifrada de contactos y propiedades (`public/data/crm-vault.enc`, AES-256-GCM + PBKDF2-SHA256 descifrado en el navegador con WebCrypto). La base canónica SQLite y la clave viven fuera del repositorio; ver guía completa, comandos de importación en un paso, flujo de edición por Telegram y ejemplo de propiedad en [docs/CRM.md](docs/CRM.md).
 - **Agenda** (`#/agenda`): calendario mensual + lista de próximos eventos y sesiones de grabación leídos en modo solo lectura desde `public/data/calendar.json` (actualizado por su asistente a partir de sus mensajes en Telegram).
 - **Pendientes** (`#/pendientes`): lista de tareas organizada por áreas (`Contenido y videos`, `Redes y marketing`, `Mi sitio web`, `Mi mapa 3D`, `Mi agenda`, y `Configuración pendiente` de nuestro lado), leída en modo solo lectura desde `public/data/todos.json`.
 - **Fábrica de contenido** (`#/fabrica-de-contenido`): tablero de publicación del plan de 10 videos de YouTube, flujo de ideas, pasos para escribir un guion, checklist interactivo de título y miniatura, checklist por plataforma y referentes en estudio.
