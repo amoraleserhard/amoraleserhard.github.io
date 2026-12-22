@@ -1,5 +1,5 @@
 export type Lang = 'es' | 'en';
-export type ViewId = 'home' | 'factory' | 'floor3d' | 'agenda' | 'todos';
+export type ViewId = 'home' | 'factory' | 'floor3d' | 'agenda' | 'todos' | 'ads';
 
 export interface LocalizedText {
   es: string;
@@ -105,6 +105,10 @@ export const UI_COPY = {
     es: 'Mis pendientes · Caty Erhard',
     en: 'My To-Do List · Caty Erhard',
   },
+  docTitleAds: {
+    es: 'Anuncios · Caty Erhard',
+    en: 'Paid Ads · Caty Erhard',
+  },
   navHome: {
     es: 'Inicio',
     en: 'Home',
@@ -116,6 +120,10 @@ export const UI_COPY = {
   navTodos: {
     es: 'Pendientes',
     en: 'To-Do',
+  },
+  navAds: {
+    es: 'Anuncios',
+    en: 'Ads',
   },
   navFactory: {
     es: 'Fábrica de contenido',
