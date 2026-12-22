@@ -18,6 +18,12 @@ const STORAGE_KEY = 'caty_crm_passphrase_v1';
 const MIN_PBKDF2_ITERATIONS = 100_000;
 const MAX_PBKDF2_ITERATIONS = 2_000_000;
 
+/** How long a trusted device skips the passphrase prompt before asking again. */
+export const TRUST_DURATION_DAYS = 30;
+const TRUST_DURATION_MS = TRUST_DURATION_DAYS * 24 * 60 * 60 * 1000;
+
+type StoredPassphrase = { p: string; exp: number };
+
 export class WrongPassphraseError extends Error {
   constructor() {
     super('Wrong passphrase');
@@ -34,8 +40,24 @@ export class VaultLoadError extends Error {
 
 export function getSavedPassphrase(): string | null {
   try {
-    const val = window.localStorage.getItem(STORAGE_KEY);
-    return val && val.length > 0 ? val : null;
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    if (raw.startsWith('{')) {
+      const parsed = JSON.parse(raw) as Partial<StoredPassphrase>;
+      if (typeof parsed.p !== 'string' || !parsed.p) {
+        clearSavedPassphrase();
+        return null;
+      }
+      if (typeof parsed.exp !== 'number' || parsed.exp <= Date.now()) {
+        // Trust window expired: ask for the passphrase again.
+        clearSavedPassphrase();
+        return null;
+      }
+      return parsed.p;
+    }
+    // Legacy plain value: keep it working but upgrade it to a timed trust window.
+    savePassphrase(raw);
+    return raw;
   } catch {
     return null;
   }
@@ -43,7 +65,8 @@ export function getSavedPassphrase(): string | null {
 
 export function savePassphrase(passphrase: string): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, passphrase);
+    const payload: StoredPassphrase = { p: passphrase, exp: Date.now() + TRUST_DURATION_MS };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch {
     // Ignore storage errors (e.g. private browsing quota)
   }

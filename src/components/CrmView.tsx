@@ -52,8 +52,8 @@ const CRM_COPY = {
   passphraseLabel: { es: 'Clave personal del CRM', en: 'Personal CRM passphrase' },
   passphrasePlaceholder: { es: 'Escribe tu clave…', en: 'Enter your passphrase…' },
   rememberLabel: {
-    es: 'Recordar mi clave solo en este dispositivo (localStorage)',
-    en: 'Remember my passphrase on this device only (localStorage)',
+    es: 'Confiar en este dispositivo: no pedirme la clave por 30 días',
+    en: 'Trust this device: don’t ask for the passphrase for 30 days',
   },
   unlockBtn: { es: 'Desbloquear CRM', en: 'Unlock CRM' },
   unlockingBtn: { es: 'Descifrando bóveda…', en: 'Decrypting vault…' },

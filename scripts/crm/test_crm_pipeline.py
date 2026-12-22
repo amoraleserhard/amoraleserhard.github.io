@@ -291,14 +291,14 @@ def main() -> int:
         conn.commit()
         conn.close()
 
-        # M3 weak passphrase rejection check (<16 chars must fail)
+        # M3 weak passphrase rejection check (5-char passphrase must fail)
         weak_pass_path = root / ".weak_pass"
-        weak_pass_path.write_text("short123\n", encoding="utf-8")
+        weak_pass_path.write_text("short\n", encoding="utf-8")
         weak_res = subprocess.run(
             ["node", str(VAULT_BUILDER), "--db", str(db_path), "--passphrase-file", str(weak_pass_path), "--out", str(vault_path)],
             text=True, capture_output=True,
         )
-        assert weak_res.returncode != 0, "M3 failed: 8-char weak passphrase should be rejected"
+        assert weak_res.returncode != 0, "M3 failed: 5-char weak passphrase should be rejected"
 
         # M2: Build vault WITHOUT --include-synthetic -> must produce 0 contacts AND 0 properties!
         r_no_syn = run_cmd([

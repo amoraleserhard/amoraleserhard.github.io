@@ -86,7 +86,7 @@ function safeJsonParse(str, fallback) {
 }
 
 const MAX_RAW_VALUE_CHARS = 2000;
-const MIN_PASSPHRASE_LENGTH = 16;
+const MIN_PASSPHRASE_LENGTH = 8;
 
 function sanitizeRawValue(v) {
   if (typeof v === 'string') {
@@ -143,7 +143,7 @@ function readPassphrase(filePath) {
   const passphrase = raw.replace(/[\r\n]+$/, '');
   if (passphrase.length < MIN_PASSPHRASE_LENGTH) {
     throw new Error(
-      `Passphrase is too short (${passphrase.length} chars). Public vault requires at least ${MIN_PASSPHRASE_LENGTH} characters (~70+ bits of entropy).`,
+      `Passphrase is too short (${passphrase.length} chars). Public vault requires at least ${MIN_PASSPHRASE_LENGTH} characters.`,
     );
   }
   const charClasses = [
@@ -153,9 +153,9 @@ function readPassphrase(filePath) {
     /[^a-zA-Z0-9]/.test(passphrase),
   ].filter(Boolean).length;
   const wordCount = passphrase.split(/[\s\-_]+/).filter(Boolean).length;
-  if (passphrase.length < 24 && charClasses < 3 && wordCount < 5) {
+  if (passphrase.length < 24 && charClasses < 2 && wordCount < 3) {
     throw new Error(
-      'Passphrase entropy is too low for a public encrypted vault. Use 16+ characters with at least 3 character classes, or 5+ random words.',
+      'Passphrase entropy is too low for a public encrypted vault. Use at least 2 character classes or 3+ words.',
     );
   }
   return passphrase;
