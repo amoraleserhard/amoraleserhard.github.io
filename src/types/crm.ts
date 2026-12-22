@@ -10,6 +10,7 @@ export type PropertyType =
 export type PropertyOperation = 'venta' | 'renta';
 
 export type PropertyStatus =
+  | 'borrador'
   | 'disponible'
   | 'en_negociacion'
   | 'vendida'
@@ -52,7 +53,7 @@ export interface CrmContact {
 export interface PriceHistoryEntry {
   date: string;
   price: number;
-  currency: CurrencyCode;
+  currency?: CurrencyCode | null;
   note?: string;
 }
 
@@ -70,14 +71,15 @@ export interface ActivityLogEntry {
 
 export interface CrmProperty {
   id: string;
+  referenceId: string | null;
   title: string | null;
-  address: string;
+  address: string | null;
   colony: string | null;
   zone: number | null;
-  type: PropertyType;
-  operation: PropertyOperation;
+  type: PropertyType | null;
+  operation: PropertyOperation | null;
   price: number | null;
-  currency: CurrencyCode;
+  currency: CurrencyCode | null;
   m2Terreno: number | null;
   m2Construccion: number | null;
   recamaras: number | null;
@@ -85,9 +87,11 @@ export interface CrmProperty {
   estacionamientos: number | null;
   ageYears: number | null;
   maintenanceFee: number | null;
-  maintenanceCurrency: CurrencyCode;
+  maintenanceCurrency: CurrencyCode | null;
   status: PropertyStatus;
   ownerContactId: string | null;
+  ownerName: string | null;
+  ownerPhone: string | null;
   priceHistory: PriceHistoryEntry[];
   listedAt: string | null;
   closedAt: string | null;

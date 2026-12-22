@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -6,6 +6,8 @@ import {
   BedDouble,
   Building2,
   Car,
+  Check,
+  Copy,
   ExternalLink,
   Filter,
   History,
@@ -13,7 +15,9 @@ import {
   Image as ImageIcon,
   MapPin,
   Maximize2,
+  MessageCircle,
   Search,
+  Share2,
   User,
   X,
 } from 'lucide-react';
@@ -26,6 +30,7 @@ import {
   isSafeHttpUrl,
   normalizeSearchText,
 } from '../lib/crmVault';
+import { buildWhatsAppShareUrl, formatPropertyShareText } from '../lib/propertyShare';
 import type {
   CrmContact,
   CrmProperty,
@@ -45,12 +50,41 @@ interface CrmPropertiesPanelProps {
 }
 
 const ALL_STATUSES: PropertyStatus[] = [
+  'borrador',
   'disponible',
   'en_negociacion',
   'vendida',
   'rentada',
   'pausada',
 ];
+
+async function copyShareTextToClipboard(text: string): Promise<boolean> {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall back to execCommand below.
+    }
+  }
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    textarea.style.pointerEvents = 'none';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
+}
 
 const COPY = {
   searchPlaceholder: {
@@ -95,9 +129,21 @@ const COPY = {
     en: 'Select any property to view its full sheet, linked owner, price history, and activity log.',
   },
   backToList: { es: 'Volver a propiedades', en: 'Back to properties' },
-  ownerHeading: { es: 'Propietario vinculado', en: 'Linked owner' },
+  toVerify: { es: 'Por verificar', en: 'To verify' },
+  addressToVerify: { es: 'Dirección por verificar', en: 'Address to verify' },
+  shareWhatsAppBtn: { es: 'Compartir por WhatsApp', en: 'Share on WhatsApp' },
+  copyCardBtn: { es: 'Copiar ficha', en: 'Copy card' },
+  copiedCardBtn: { es: 'Ficha copiada', en: 'Card copied' },
+  moreShareBtn: { es: 'Más opciones', en: 'More options' },
+  shareSectionLabel: { es: 'Compartir ficha de propiedad', en: 'Share property card' },
+  ownerHeading: { es: 'Propietario', en: 'Owner' },
   openOwnerBtn: { es: 'Abrir ficha del contacto', en: 'Open contact profile' },
-  noOwner: { es: 'Sin propietario vinculado aún.', en: 'No owner linked yet.' },
+  ownerUnlinkedNote: {
+    es: 'Registrado solo por nombre (sin contacto vinculado en CRM)',
+    en: 'Recorded by name only (no linked CRM contact)',
+  },
+  noOwner: { es: 'Propietario por verificar.', en: 'Owner to verify.' },
+  referenceLabel: { es: 'Referencia', en: 'Reference' },
   specsHeading: { es: 'Características', en: 'Specifications' },
   landM2: { es: 'Terreno', en: 'Lot size' },
   buildM2: { es: 'Construcción', en: 'Construction' },
@@ -133,6 +179,7 @@ const COPY = {
     renta: { es: 'Renta', en: 'For Rent' },
   } as Record<PropertyOperation, { es: string; en: string }>,
   statusLabels: {
+    borrador: { es: 'Borrador (por verificar)', en: 'Draft (to verify)' },
     disponible: { es: 'Disponible', en: 'Available' },
     en_negociacion: { es: 'En negociación', en: 'In negotiation' },
     vendida: { es: 'Vendida', en: 'Sold' },
@@ -143,6 +190,8 @@ const COPY = {
 
 function statusBadgeClasses(status: PropertyStatus): string {
   switch (status) {
+    case 'borrador':
+      return 'border-[#A88B5C] bg-[#FDF8EC] text-[#7A5B22]';
     case 'disponible':
       return 'border-[#1E6B47]/40 bg-[#EDF7F1] text-[#14532D]';
     case 'en_negociacion':
@@ -170,9 +219,31 @@ export function CrmPropertiesPanel({
   const [currencyFilter, setCurrencyFilter] = useState<string>('all');
   const [minPriceStr, setMinPriceStr] = useState('');
   const [maxPriceStr, setMaxPriceStr] = useState('');
+  const [copiedCard, setCopiedCard] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  const canNativeShare =
+    typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+
+  useEffect(() => {
+    setCopiedCard(false);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+  }, [selectedPropertyId, lang]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const statusCounts = useMemo(() => {
     const counts: Record<PropertyStatus, number> = {
+      borrador: 0,
       disponible: 0,
       en_negociacion: 0,
       vendida: 0,
@@ -213,7 +284,16 @@ export function CrmPropertiesPanel({
       }
       if (qNorm) {
         const blob = normalizeSearchText(
-          [p.title ?? '', p.address, p.colony ?? '', p.description ?? '', p.notes ?? '', p.id].join(' '),
+          [
+            p.title ?? '',
+            p.address ?? '',
+            p.colony ?? '',
+            p.description ?? '',
+            p.notes ?? '',
+            p.referenceId ?? '',
+            p.ownerName ?? '',
+            p.id,
+          ].join(' '),
         );
         if (!blob.includes(qNorm)) return false;
       }
@@ -229,6 +309,42 @@ export function CrmPropertiesPanel({
   const ownerContact = selectedProperty?.ownerContactId
     ? contactsById.get(selectedProperty.ownerContactId) ?? null
     : null;
+
+  const shareText = useMemo(() => {
+    if (!selectedProperty) return '';
+    return formatPropertyShareText(selectedProperty, lang);
+  }, [selectedProperty, lang]);
+
+  const whatsAppShareUrl = useMemo(() => {
+    if (!selectedProperty) return '';
+    return buildWhatsAppShareUrl(selectedProperty, lang);
+  }, [selectedProperty, lang]);
+
+  const handleCopyCard = async () => {
+    if (!shareText) return;
+    const ok = await copyShareTextToClipboard(shareText);
+    if (ok) {
+      setCopiedCard(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedCard(false);
+      }, 2400);
+    }
+  };
+
+  const handleNativeShare = async () => {
+    if (!selectedProperty || !shareText || !canNativeShare) return;
+    try {
+      await navigator.share({
+        title: selectedProperty.title ?? selectedProperty.colony ?? 'Caty Erhard',
+        text: shareText,
+      });
+    } catch {
+      // User dismissed share sheet or share unavailable; ignore silently.
+    }
+  };
 
   const hasActiveFilters =
     query.trim().length > 0 ||
@@ -278,7 +394,7 @@ export function CrmPropertiesPanel({
     <div className="space-y-6">
       {/* Quick Stats: Totals by Status + Zone Breakdown */}
       <section aria-label={c.statsByStatus[lang]} className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {ALL_STATUSES.map((st) => {
             const active = statusFilter === st;
             return (
@@ -531,7 +647,8 @@ export function CrmPropertiesPanel({
                                 : 'bg-[#F0E8DA] text-[#1F2A44]'
                             }`}
                           >
-                            {c.operationLabels[prop.operation][lang]} · {c.typeLabels[prop.type][lang]}
+                            {prop.operation ? c.operationLabels[prop.operation][lang] : c.toVerify[lang]} ·{' '}
+                            {prop.type ? c.typeLabels[prop.type][lang] : c.toVerify[lang]}
                           </span>
                           <span
                             className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${
@@ -560,7 +677,7 @@ export function CrmPropertiesPanel({
                           isSelected ? 'text-[#F7F3EC]' : 'text-[#1F2A44]'
                         }`}
                       >
-                        {prop.title ?? prop.address}
+                        {prop.title ?? prop.address ?? prop.colony ?? c.addressToVerify[lang]}
                       </p>
                       <p
                         className={`mt-0.5 text-sm ${
@@ -568,7 +685,7 @@ export function CrmPropertiesPanel({
                         }`}
                       >
                         {prop.colony ? `${prop.colony} · ` : ''}
-                        {prop.address}
+                        {prop.address ?? c.addressToVerify[lang]}
                       </p>
 
                       <p
@@ -626,8 +743,13 @@ export function CrmPropertiesPanel({
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-[#1F2A44] px-3 py-1 text-xs font-bold text-[#F7F3EC]">
-                    {c.operationLabels[selectedProperty.operation][lang]} ·{' '}
-                    {c.typeLabels[selectedProperty.type][lang]}
+                    {selectedProperty.operation
+                      ? c.operationLabels[selectedProperty.operation][lang]
+                      : c.toVerify[lang]}{' '}
+                    ·{' '}
+                    {selectedProperty.type
+                      ? c.typeLabels[selectedProperty.type][lang]
+                      : c.toVerify[lang]}
                   </span>
                   <span
                     className={`rounded-full border px-3 py-1 text-xs font-bold ${statusBadgeClasses(
@@ -645,10 +767,13 @@ export function CrmPropertiesPanel({
                 </div>
 
                 <h2 className="text-2xl font-bold tracking-tight text-[#1F2A44] sm:text-3xl">
-                  {selectedProperty.title ?? selectedProperty.address}
+                  {selectedProperty.title ??
+                    selectedProperty.address ??
+                    selectedProperty.colony ??
+                    c.addressToVerify[lang]}
                 </h2>
                 <p className="text-base font-medium text-[#5C5752]">
-                  {selectedProperty.address}
+                  {selectedProperty.address ?? c.addressToVerify[lang]}
                   {selectedProperty.colony ? ` · ${selectedProperty.colony}` : ''}
                 </p>
                 <p className="text-2xl font-bold text-[#1F2A44] sm:text-3xl">
@@ -656,7 +781,58 @@ export function CrmPropertiesPanel({
                 </p>
               </div>
 
-              {/* Linked Owner Contact Card (Tap-through!) */}
+              {/* Share Property Actions (WhatsApp + Copy Card + Native Share) */}
+              <div
+                aria-label={c.shareSectionLabel[lang]}
+                className="mt-5 flex flex-wrap items-center gap-2.5"
+              >
+                <a
+                  href={whatsAppShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="crm-property-whatsapp-share"
+                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1E6B47] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#175538] sm:flex-none"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{c.shareWhatsAppBtn[lang]}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyCard}
+                  data-testid="crm-property-copy-card"
+                  className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold ${
+                    copiedCard
+                      ? 'border-[#1F2A44] bg-[#1F2A44] text-[#F7F3EC]'
+                      : 'border-[#1F2A44]/25 bg-[#F7F3EC] text-[#1F2A44] hover:bg-[#E6D9C6]'
+                  }`}
+                >
+                  {copiedCard ? (
+                    <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  )}
+                  <span>{copiedCard ? c.copiedCardBtn[lang] : c.copyCardBtn[lang]}</span>
+                </button>
+
+                {canNativeShare && (
+                  <button
+                    type="button"
+                    onClick={handleNativeShare}
+                    data-testid="crm-property-native-share"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#A88B5C]/70 bg-white px-4 py-2.5 text-sm font-bold text-[#1F2A44] hover:bg-[#F0E8DA]"
+                  >
+                    <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{c.moreShareBtn[lang]}</span>
+                  </button>
+                )}
+
+                <span className="sr-only" role="status" aria-live="polite">
+                  {copiedCard ? c.copiedCardBtn[lang] : ''}
+                </span>
+              </div>
+
+              {/* Linked Owner Contact Card (Tap-through or Unlinked Name) */}
               <div className="mt-5 rounded-2xl border border-[#A88B5C]/65 bg-[#F0E8DA] p-4">
                 <p className="text-xs font-bold tracking-wider text-[#5C5752] uppercase">
                   {c.ownerHeading[lang]}
@@ -672,7 +848,7 @@ export function CrmPropertiesPanel({
                         <p className="text-sm font-medium text-[#5C5752]">
                           {ownerContact.primaryPhone
                             ? formatPhoneDisplay(ownerContact.primaryPhone)
-                            : ownerContact.primaryEmail ?? '—'}
+                            : ownerContact.primaryEmail ?? c.toVerify[lang]}
                         </p>
                       </div>
                     </div>
@@ -683,7 +859,10 @@ export function CrmPropertiesPanel({
                       onClick={() =>
                         onOpenOwnerContact(
                           ownerContact.id,
-                          selectedProperty.title ?? selectedProperty.address,
+                          selectedProperty.title ??
+                            selectedProperty.address ??
+                            selectedProperty.colony ??
+                            selectedProperty.id,
                         )
                       }
                       className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#1F2A44] px-4 py-2 text-sm font-bold text-[#F7F3EC] hover:bg-[#161F33]"
@@ -691,6 +870,18 @@ export function CrmPropertiesPanel({
                       <span>{c.openOwnerBtn[lang]}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
+                  </div>
+                ) : selectedProperty.ownerName || selectedProperty.ownerPhone ? (
+                  <div className="mt-2 space-y-1">
+                    <p className="text-base font-bold text-[#1F2A44]">
+                      {selectedProperty.ownerName ?? c.toVerify[lang]}
+                    </p>
+                    {selectedProperty.ownerPhone && (
+                      <p className="text-sm font-medium text-[#5C5752]">
+                        {formatPhoneDisplay(selectedProperty.ownerPhone)}
+                      </p>
+                    )}
+                    <p className="text-xs text-[#5C5752]">{c.ownerUnlinkedNote[lang]}</p>
                   </div>
                 ) : (
                   <p className="mt-1.5 text-sm text-[#5C5752]">{c.noOwner[lang]}</p>
@@ -707,7 +898,9 @@ export function CrmPropertiesPanel({
                     <span>{c.landM2[lang]}</span>
                   </dt>
                   <dd className="mt-1 text-base font-bold text-[#1F2A44]">
-                    {selectedProperty.m2Terreno !== null ? `${selectedProperty.m2Terreno} m²` : '—'}
+                    {selectedProperty.m2Terreno !== null
+                      ? `${selectedProperty.m2Terreno} m²`
+                      : c.toVerify[lang]}
                   </dd>
                 </div>
 
@@ -719,7 +912,7 @@ export function CrmPropertiesPanel({
                   <dd className="mt-1 text-base font-bold text-[#1F2A44]">
                     {selectedProperty.m2Construccion !== null
                       ? `${selectedProperty.m2Construccion} m²`
-                      : '—'}
+                      : c.toVerify[lang]}
                   </dd>
                 </div>
 
@@ -729,7 +922,7 @@ export function CrmPropertiesPanel({
                     <span>{c.bedrooms[lang]}</span>
                   </dt>
                   <dd className="mt-1 text-base font-bold text-[#1F2A44]">
-                    {selectedProperty.recamaras ?? '—'}
+                    {selectedProperty.recamaras ?? c.toVerify[lang]}
                   </dd>
                 </div>
 
@@ -739,7 +932,7 @@ export function CrmPropertiesPanel({
                     <span>{c.bathrooms[lang]}</span>
                   </dt>
                   <dd className="mt-1 text-base font-bold text-[#1F2A44]">
-                    {selectedProperty.banos ?? '—'}
+                    {selectedProperty.banos ?? c.toVerify[lang]}
                   </dd>
                 </div>
 
@@ -749,7 +942,7 @@ export function CrmPropertiesPanel({
                     <span>{c.parking[lang]}</span>
                   </dt>
                   <dd className="mt-1 text-base font-bold text-[#1F2A44]">
-                    {selectedProperty.estacionamientos ?? '—'}
+                    {selectedProperty.estacionamientos ?? c.toVerify[lang]}
                   </dd>
                 </div>
 
@@ -757,7 +950,7 @@ export function CrmPropertiesPanel({
                   <dt className="text-xs font-bold text-[#5C5752] uppercase">{c.age[lang]}</dt>
                   <dd className="mt-1 text-base font-bold text-[#1F2A44]">
                     {selectedProperty.ageYears === null
-                      ? '—'
+                      ? c.toVerify[lang]
                       : selectedProperty.ageYears === 0
                         ? c.ageNew[lang]
                         : `${selectedProperty.ageYears} ${c.yearsWord[lang]}`}
@@ -775,14 +968,16 @@ export function CrmPropertiesPanel({
                           selectedProperty.maintenanceCurrency,
                           lang,
                         )
-                      : '—'}
+                      : c.toVerify[lang]}
                   </dd>
                 </div>
 
                 <div className="rounded-xl border border-[#1F2A44]/10 bg-white p-3.5">
-                  <dt className="text-xs font-bold text-[#5C5752] uppercase">ID</dt>
+                  <dt className="text-xs font-bold text-[#5C5752] uppercase">
+                    {selectedProperty.referenceId ? c.referenceLabel[lang] : 'ID'}
+                  </dt>
                   <dd className="mt-1 truncate text-xs font-mono text-[#5C5752]">
-                    {selectedProperty.id}
+                    {selectedProperty.referenceId ?? selectedProperty.id}
                   </dd>
                 </div>
               </dl>
@@ -909,8 +1104,8 @@ export function CrmPropertiesPanel({
                 <CopyPromptButton
                   text={
                     lang === 'es'
-                      ? `Actualiza en mi CRM la propiedad «${selectedProperty.title ?? selectedProperty.address}» (ID ${selectedProperty.id}): `
-                      : `Update property "${selectedProperty.title ?? selectedProperty.address}" (ID ${selectedProperty.id}) in my CRM: `
+                      ? `Actualiza en mi CRM la propiedad «${selectedProperty.title ?? selectedProperty.address ?? selectedProperty.colony ?? selectedProperty.id}» (ID ${selectedProperty.id}): `
+                      : `Update property "${selectedProperty.title ?? selectedProperty.address ?? selectedProperty.colony ?? selectedProperty.id}" (ID ${selectedProperty.id}) in my CRM: `
                   }
                   lang={lang}
                   label={c.editPromptBtn[lang]}

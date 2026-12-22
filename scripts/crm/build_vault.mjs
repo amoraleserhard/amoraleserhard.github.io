@@ -227,15 +227,17 @@ function readDatabase(dbPath, includeSynthetic) {
         ? 'WHERE COALESCE(is_synthetic, 0) = 0'
         : '';
 
+    const optionalSelect = (col) => (propCols.has(col) ? col : `NULL AS ${col}`);
+
     const propertyRows = db
       .prepare(
         `SELECT
-           id, title, address, colony, zone,
+           id, ${optionalSelect('reference_id')}, title, address, colony, zone,
            property_type, operation, price, currency,
            m2_terreno, m2_construccion, recamaras, banos, estacionamientos,
            age_years, maintenance_fee, maintenance_currency,
-           status, owner_contact_id, price_history_json,
-           listed_at, closed_at, description, photo_links_json,
+           status, owner_contact_id, ${optionalSelect('owner_name')}, ${optionalSelect('owner_phone')},
+           price_history_json, listed_at, closed_at, description, photo_links_json,
            notes, activity_log_json, created_at, updated_at
          FROM properties
          ${propertyWhere}
@@ -245,14 +247,15 @@ function readDatabase(dbPath, includeSynthetic) {
 
     const properties = propertyRows.map((r) => ({
       id: r.id,
+      referenceId: r.reference_id ?? null,
       title: r.title ?? null,
-      address: r.address,
+      address: r.address ?? null,
       colony: r.colony ?? null,
       zone: typeof r.zone === 'number' ? r.zone : null,
-      type: r.property_type,
-      operation: r.operation,
+      type: r.property_type ?? null,
+      operation: r.operation ?? null,
       price: typeof r.price === 'number' ? r.price : null,
-      currency: r.currency ?? 'MXN',
+      currency: r.currency ?? null,
       m2Terreno: typeof r.m2_terreno === 'number' ? r.m2_terreno : null,
       m2Construccion: typeof r.m2_construccion === 'number' ? r.m2_construccion : null,
       recamaras: typeof r.recamaras === 'number' ? r.recamaras : null,
@@ -260,9 +263,11 @@ function readDatabase(dbPath, includeSynthetic) {
       estacionamientos: typeof r.estacionamientos === 'number' ? r.estacionamientos : null,
       ageYears: typeof r.age_years === 'number' ? r.age_years : null,
       maintenanceFee: typeof r.maintenance_fee === 'number' ? r.maintenance_fee : null,
-      maintenanceCurrency: r.maintenance_currency ?? 'MXN',
-      status: r.status ?? 'disponible',
+      maintenanceCurrency: r.maintenance_currency ?? null,
+      status: r.status ?? 'borrador',
       ownerContactId: r.owner_contact_id ?? null,
+      ownerName: r.owner_name ?? null,
+      ownerPhone: r.owner_phone ?? null,
       priceHistory: safeJsonParse(r.price_history_json, []),
       listedAt: r.listed_at ?? null,
       closedAt: r.closed_at ?? null,

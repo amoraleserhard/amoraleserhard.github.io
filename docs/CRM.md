@@ -115,11 +115,13 @@ Ejecuta una batería sintética aislada en un directorio temporal fuera del repo
 ```
 
 Valores permitidos en SQLite:
-- `property_type`: `casa` | `departamento` | `terreno` | `oficina` | `bodega`
-- `operation`: `venta` | `renta`
-- `currency` / `maintenance_currency`: `MXN` | `USD`
-- `status`: `disponible` | `en_negociacion` | `vendida` | `rentada` | `pausada`
+- `property_type`: `casa` | `departamento` | `terreno` | `oficina` | `bodega` (o `NULL` si falta en el documento)
+- `operation`: `venta` | `renta` (o `NULL` si falta en el documento)
+- `currency` / `maintenance_currency`: `MXN` | `USD` (o `NULL` si falta en el documento)
+- `status`: `borrador` (por defecto cuando el documento no especifica estado) | `disponible` | `en_negociacion` | `vendida` | `rentada` | `pausada`
 - `zone`: entero del `1` al `15` (o `NULL`)
+
+Consulta [docs/CRM-PROPERTY-INTAKE.md](./CRM-PROPERTY-INTAKE.md) para el flujo completo de alta y actualización automática de propiedades reenviadas por Telegram (`scripts/crm/intake_property.py`).
 
 ---
 

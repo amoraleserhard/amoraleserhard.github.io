@@ -135,7 +135,7 @@ function normalizeConsent(val: unknown): MarketingConsent {
   return 'unknown';
 }
 
-function normalizePropertyType(val: unknown): PropertyType {
+function normalizePropertyType(val: unknown): PropertyType | null {
   if (
     val === 'casa' ||
     val === 'departamento' ||
@@ -145,19 +145,22 @@ function normalizePropertyType(val: unknown): PropertyType {
   ) {
     return val;
   }
-  return 'casa';
+  return null;
 }
 
-function normalizeOperation(val: unknown): PropertyOperation {
-  return val === 'renta' ? 'renta' : 'venta';
+function normalizeOperation(val: unknown): PropertyOperation | null {
+  if (val === 'venta' || val === 'renta') return val;
+  return null;
 }
 
-function normalizeCurrency(val: unknown): CurrencyCode {
-  return val === 'USD' ? 'USD' : 'MXN';
+function normalizeCurrency(val: unknown): CurrencyCode | null {
+  if (val === 'MXN' || val === 'USD') return val;
+  return null;
 }
 
 function normalizeStatus(val: unknown): PropertyStatus {
   if (
+    val === 'borrador' ||
     val === 'disponible' ||
     val === 'en_negociacion' ||
     val === 'vendida' ||
@@ -166,7 +169,7 @@ function normalizeStatus(val: unknown): PropertyStatus {
   ) {
     return val;
   }
-  return 'disponible';
+  return 'borrador';
 }
 
 function normalizeVaultPayload(raw: unknown): CrmVaultPayload {
@@ -282,8 +285,9 @@ function normalizeVaultPayload(raw: unknown): CrmVaultPayload {
 
     properties.push({
       id: asStringOrNull(p.id) ?? `prop_${idx}`,
+      referenceId: asStringOrNull(p.referenceId),
       title: asStringOrNull(p.title),
-      address: asStringOrNull(p.address) ?? 'Dirección por confirmar',
+      address: asStringOrNull(p.address),
       colony: asStringOrNull(p.colony),
       zone,
       type: normalizePropertyType(p.type),
@@ -300,6 +304,8 @@ function normalizeVaultPayload(raw: unknown): CrmVaultPayload {
       maintenanceCurrency: normalizeCurrency(p.maintenanceCurrency),
       status: normalizeStatus(p.status),
       ownerContactId: asStringOrNull(p.ownerContactId),
+      ownerName: asStringOrNull(p.ownerName),
+      ownerPhone: asStringOrNull(p.ownerPhone),
       priceHistory,
       listedAt: asStringOrNull(p.listedAt),
       closedAt: asStringOrNull(p.closedAt),
@@ -436,14 +442,23 @@ export function isSafeHttpUrl(raw: string): boolean {
 
 export function formatCurrency(
   amount: number | null | undefined,
-  currency: CurrencyCode,
+  currency: CurrencyCode | null | undefined,
   lang: Lang,
 ): string {
   if (amount === null || amount === undefined || !Number.isFinite(amount)) {
-    return lang === 'es' ? 'Precio por confirmar' : 'Price to confirm';
+    return lang === 'es' ? 'Por verificar' : 'To verify';
+  }
+  const locale = lang === 'es' ? 'es-MX' : 'en-US';
+  if (!currency) {
+    const formatted = new Intl.NumberFormat(locale, {
+      maximumFractionDigits: 0,
+    }).format(amount);
+    return lang === 'es'
+      ? `$${formatted} (moneda por verificar)`
+      : `$${formatted} (currency to verify)`;
   }
   try {
-    const formatted = new Intl.NumberFormat(lang === 'es' ? 'es-MX' : 'en-US', {
+    const formatted = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency,
       maximumFractionDigits: 0,
