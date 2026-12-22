@@ -83,14 +83,15 @@ CREATE INDEX IF NOT EXISTS idx_contacts_consent       ON contacts(marketing_cons
 
 CREATE TABLE IF NOT EXISTS properties (
   id                   TEXT PRIMARY KEY,
+  reference_id         TEXT,
   title                TEXT,
-  address              TEXT NOT NULL,
+  address              TEXT,
   colony               TEXT,
   zone                 INTEGER CHECK (zone IS NULL OR (zone BETWEEN 1 AND 15)),
-  property_type        TEXT NOT NULL CHECK (property_type IN ('casa', 'departamento', 'terreno', 'oficina', 'bodega')),
-  operation            TEXT NOT NULL CHECK (operation IN ('venta', 'renta')),
+  property_type        TEXT CHECK (property_type IS NULL OR property_type IN ('casa', 'departamento', 'terreno', 'oficina', 'bodega')),
+  operation            TEXT CHECK (operation IS NULL OR operation IN ('venta', 'renta')),
   price                REAL,
-  currency             TEXT NOT NULL DEFAULT 'MXN' CHECK (currency IN ('MXN', 'USD')),
+  currency             TEXT CHECK (currency IS NULL OR currency IN ('MXN', 'USD')),
   m2_terreno           REAL,
   m2_construccion      REAL,
   recamaras            INTEGER,
@@ -98,10 +99,12 @@ CREATE TABLE IF NOT EXISTS properties (
   estacionamientos     INTEGER,
   age_years            INTEGER,
   maintenance_fee      REAL,
-  maintenance_currency TEXT DEFAULT 'MXN' CHECK (maintenance_currency IS NULL OR maintenance_currency IN ('MXN', 'USD')),
-  status               TEXT NOT NULL DEFAULT 'disponible'
-                       CHECK (status IN ('disponible', 'en_negociacion', 'vendida', 'rentada', 'pausada')),
+  maintenance_currency TEXT CHECK (maintenance_currency IS NULL OR maintenance_currency IN ('MXN', 'USD')),
+  status               TEXT NOT NULL DEFAULT 'borrador'
+                       CHECK (status IN ('borrador', 'disponible', 'en_negociacion', 'vendida', 'rentada', 'pausada')),
   owner_contact_id     TEXT REFERENCES contacts(id) ON DELETE SET NULL,
+  owner_name           TEXT,
+  owner_phone          TEXT,
   price_history_json   TEXT NOT NULL DEFAULT '[]',
   listed_at            TEXT,
   closed_at            TEXT,
@@ -109,15 +112,16 @@ CREATE TABLE IF NOT EXISTS properties (
   photo_links_json     TEXT NOT NULL DEFAULT '[]',
   notes                TEXT,
   activity_log_json    TEXT NOT NULL DEFAULT '[]',
+  source_hashes_json   TEXT NOT NULL DEFAULT '[]',
   is_synthetic         INTEGER NOT NULL DEFAULT 0 CHECK (is_synthetic IN (0, 1)),
   created_at           TEXT NOT NULL,
   updated_at           TEXT NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS idx_properties_zone      ON properties(zone);
-CREATE INDEX IF NOT EXISTS idx_properties_status    ON properties(status);
-CREATE INDEX IF NOT EXISTS idx_properties_operation ON properties(operation);
-CREATE INDEX IF NOT EXISTS idx_properties_owner     ON properties(owner_contact_id);
+CREATE INDEX IF NOT EXISTS idx_properties_zone         ON properties(zone);
+CREATE INDEX IF NOT EXISTS idx_properties_status       ON properties(status);
+CREATE INDEX IF NOT EXISTS idx_properties_operation    ON properties(operation);
+CREATE INDEX IF NOT EXISTS idx_properties_owner        ON properties(owner_contact_id);
 
 CREATE TABLE IF NOT EXISTS crm_meta (
   key   TEXT PRIMARY KEY,
@@ -1114,6 +1118,10 @@ def ensure_db(db_path: Path, export_dir: Optional[Path] = None) -> sqlite3.Conne
     if "is_synthetic" not in prop_cols:
         conn.execute(
             "ALTER TABLE properties ADD COLUMN is_synthetic INTEGER NOT NULL DEFAULT 0 CHECK (is_synthetic IN (0, 1))"
+        )
+    if "reference_id" in prop_cols:
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_properties_reference_id ON properties(reference_id)"
         )
     conn.execute(
         "INSERT OR REPLACE INTO crm_meta(key, value) VALUES ('schema_version', '1')"

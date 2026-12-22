@@ -13,7 +13,8 @@
     "crm:import": "python3 scripts/crm/import_contacts.py",
     "crm:build-vault": "node scripts/crm/build_vault.mjs --verify-decrypt",
     "crm:sync": "python3 scripts/crm/import_contacts.py && node scripts/crm/build_vault.mjs --verify-decrypt",
-    "crm:test": "python3 scripts/crm/test_crm_pipeline.py"
+    "crm:test": "python3 scripts/crm/test_crm_pipeline.py",
+    "crm:test-intake": "python3 scripts/crm/test_intake_property.py"
   },
   "devEngines": {
     "packageManager": {

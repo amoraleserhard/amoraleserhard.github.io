@@ -899,7 +899,9 @@ export function CrmContactsPanel({
                       >
                         <div className="min-w-0">
                           <p className="truncate text-sm font-bold text-[#1F2A44]">
-                            {prop.title ?? prop.address}
+                            {prop.title ??
+                              prop.address ??
+                              (lang === 'es' ? 'Dirección por verificar' : 'Address to verify')}
                           </p>
                           <p className="text-xs text-[#5C5752]">
                             {prop.colony ?? getZoneLabel(prop.zone, lang, true)} ·{' '}
